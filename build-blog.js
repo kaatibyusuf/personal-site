@@ -95,6 +95,37 @@ const subBox = `<aside class="sub" aria-label="Subscribe by email">
 const foot = rel => `
   <footer class="foot"><div class="wrap">© ${new Date().getFullYear()} Abdulsamad Yusuf</div></footer>
   <script src="${rel}script.js"></script>
+  <script>
+  (function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function soundOn() { try { return localStorage.getItem('booksound') === 'on'; } catch (e) { return false; } }
+    window.bookPaper = function () {
+      if (!soundOn()) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), n = Math.floor(ac.sampleRate * 0.32), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+        var src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+        src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 0.7; g.gain.value = 0.07;
+        src.connect(f); f.connect(g); g.connect(ac.destination); src.start(); setTimeout(function () { ac.close(); }, 600);
+      } catch (e) {}
+    };
+    var main = document.getElementById('main');
+    if (!main) return;
+    if (!calm) main.classList.add('turn-in');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.row, .crumb a, .post-nav a');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      var url = a.getAttribute('href');
+      if (!url || /^(https?:|mailto:|#)/.test(url)) return;
+      window.bookPaper();
+      if (calm) return;
+      e.preventDefault();
+      main.classList.remove('turn-in'); main.classList.add('turn-out');
+      setTimeout(function () { location.href = a.href; }, 460);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { main.classList.remove('turn-out'); } });
+  })();
+  </script>
 </body>
 </html>
 `;
@@ -103,19 +134,27 @@ fs.mkdirSync(POSTS, { recursive: true });
 const posts = fs.readdirSync(POSTS).filter(f => f.endsWith('.md')).map(f => parse(f)).filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 
-const list = posts.length ? '<ul class="rows">' + posts.map(p => `
-          <li><a class="row" href="${p.slug}.html"><span class="row-title">${esc(p.title)}</span>${p.summary ? '<span class="row-desc">' + esc(p.summary) + '</span>' : ''}<span class="row-tags">${fmt(p.date)} · ${p.mins} min read</span></a></li>`).join('') + '\n        </ul>' : '<p class="prose">No posts yet. Check back soon.</p>';
-fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 'Notes on building software, learning and faith by Abdulsamad Yusuf (Kaatib Yusuf).', '../') + `
+const list = posts.length ? '<ul class="rows">' + posts.map((p, i) => `
+          <li${i === 0 && (Date.now() - new Date(p.date + 'T00:00:00Z')) < 14 * 864e5 ? ' class="fresh"' : ''}><a class="row" href="${p.slug}.html"><span class="row-title">${esc(p.title)}</span>${p.summary ? '<span class="row-desc">' + esc(p.summary) + '</span>' : ''}<span class="row-tags">${fmt(p.date)} · ${p.mins} min read</span></a></li>`).join('') + '\n        </ul>' : '<p class="prose">No posts yet. Check back soon.</p>';
+fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 'Notes on building software, learning and faith by Abdulsamad Yusuf (Kaatib Yusuf).', '../', '\n  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">') + `
   <main id="main">
     <section class="block blog-top">
       <div class="wrap">
         <div class="book" id="book">
-          <button class="book-cover" id="bookCover" type="button" aria-label="Open the blog">
-            <span class="bc-top">notes on building software, learning and faith</span>
-            <span class="bc-mid"><span class="bc-t">~/blog</span><span class="bc-by">kaatib yusuf</span></span>
-            <span class="bc-open">${posts.length} ${posts.length === 1 ? 'post' : 'posts'} · tap to open</span>
-          </button>
+          <div class="book-stack" id="bookStack">
+            <button class="book-cover" id="bookCover" type="button" aria-label="Open the blog">
+              <span class="bc-spine"></span>
+              <span class="bc-frame">
+                <span class="bc-top">notes on building software, learning and faith</span>
+                <span class="bc-mid"><span class="bc-ar" lang="ar" dir="rtl">كاتب</span><span class="bc-t">~/blog</span><span class="bc-by">kaatib yusuf</span></span>
+                <span class="bc-open">${posts.length} ${posts.length === 1 ? 'post' : 'posts'} · tap to open</span>
+              </span>
+              <span class="bc-rib"></span>
+            </button>
+          </div>
+          <button class="book-snd" id="bookSnd" type="button" aria-pressed="false">sound: off</button>
           <div class="book-inner" id="bookInner">
+            <span class="bi-rib" aria-hidden="true"></span>
             <h1 class="page-h">~/blog</h1>
             <p class="prose">Notes on building software, learning and faith.</p>
             ${subBox}
@@ -127,14 +166,21 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
   </main>
   <script>
   (function () {
-    var b = document.getElementById('book'), c = document.getElementById('bookCover');
+    var b = document.getElementById('book'), st = document.getElementById('bookStack'), c = document.getElementById('bookCover'), sn = document.getElementById('bookSnd');
     if (!b || !c) return;
+    function sync() { var on = false; try { on = localStorage.getItem('booksound') === 'on'; } catch (e) {} sn.textContent = 'sound: ' + (on ? 'on' : 'off'); sn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    sync();
+    sn.addEventListener('click', function () {
+      var on = false; try { on = localStorage.getItem('booksound') === 'on'; localStorage.setItem('booksound', on ? 'off' : 'on'); } catch (e) {}
+      sync(); if (!on && window.bookPaper) window.bookPaper();
+    });
     c.addEventListener('click', function () {
+      if (window.bookPaper) window.bookPaper();
       b.classList.add('open');
-      setTimeout(function () { c.style.display = 'none'; }, 1200);
+      setTimeout(function () { st.style.display = 'none'; }, 1200);
     });
     window.addEventListener('pageshow', function (e) {
-      if (e.persisted) { b.classList.remove('open'); c.style.display = ''; }
+      if (e.persisted) { b.classList.remove('open'); st.style.display = ''; }
     });
   })();
   </script>` + foot('../'));
@@ -218,7 +264,7 @@ fs.writeFileSync(path.join(ROOT, 'collections.html'), head('Collections · Abdul
         <p class="prose">Smaller pieces that sit beside the blog, grouped by kind.</p>
 ${gdata.map(g => `        <h2 class="shelf-h" id="${g.id}">${esc(g.name)}</h2>
 ` + (g.items.length ? '        <ul class="rows">' + g.items.map(e => `
-          <li><a class="row" href="collections/${g.id}/${e.slug}.html"><span class="row-title">${esc(e.title)}</span>${e.summary ? '<span class="row-desc">' + esc(e.summary) + '</span>' : ''}</a></li>`).join('') + '\n        </ul>' : `        <p class="prose muted">${esc(g.note)} The first entries are coming.</p>`)).join('\n')}
+          <li${(Date.now() - new Date(p.date + 'T00:00:00Z')) < 14 * 864e5 ? ' class="fresh"' : ''}><a class="row" href="collections/${g.id}/${e.slug}.html"><span class="row-title">${esc(e.title)}</span>${e.summary ? '<span class="row-desc">' + esc(e.summary) + '</span>' : ''}</a></li>`).join('') + '\n        </ul>' : `        <p class="prose muted">${esc(g.note)} The first entries are coming.</p>`)).join('\n')}
       </div>
     </section>
   </main>` + foot(''));

@@ -95,5 +95,36 @@
   </main>
   <footer class="foot"><div class="wrap">© 2026 Abdulsamad Yusuf</div></footer>
   <script src="../script.js"></script>
+  <script>
+  (function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function soundOn() { try { return localStorage.getItem('booksound') === 'on'; } catch (e) { return false; } }
+    window.bookPaper = function () {
+      if (!soundOn()) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), n = Math.floor(ac.sampleRate * 0.32), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+        var src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+        src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 0.7; g.gain.value = 0.07;
+        src.connect(f); f.connect(g); g.connect(ac.destination); src.start(); setTimeout(function () { ac.close(); }, 600);
+      } catch (e) {}
+    };
+    var main = document.getElementById('main');
+    if (!main) return;
+    if (!calm) main.classList.add('turn-in');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.row, .crumb a, .post-nav a');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      var url = a.getAttribute('href');
+      if (!url || /^(https?:|mailto:|#)/.test(url)) return;
+      window.bookPaper();
+      if (calm) return;
+      e.preventDefault();
+      main.classList.remove('turn-in'); main.classList.add('turn-out');
+      setTimeout(function () { location.href = a.href; }, 460);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { main.classList.remove('turn-out'); } });
+  })();
+  </script>
 </body>
 </html>
