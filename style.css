@@ -370,3 +370,10 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 .chip:hover { border-color: var(--muted); }
 .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .nomatch { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+
+/* arabic verses, sources */
+.paper .post-body blockquote .ar { display: block; margin: 0 0 12px; font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif; font-size: 1.75em; line-height: 2; text-align: right; color: var(--ink); }
+.paper .post-body .sources { margin-top: 3.2em; padding-top: 1.4em; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.8; color: var(--muted); }
+.paper .post-body .sources h2, .paper .post-body .sources h3, .paper .post-body .sources h4 { margin: 0 0 .8em; font-size: 14px; font-weight: 400; color: var(--muted); }
+.paper .post-body .sources ul { margin: 0; padding-left: 1.2em; }
+.paper .post-body .sources a { color: var(--ink); text-decoration-color: var(--line); }

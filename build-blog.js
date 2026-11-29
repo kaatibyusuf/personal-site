@@ -187,6 +187,21 @@ const foot = rel => `
 
 let TOPICS = {};
 try { TOPICS = JSON.parse(fs.readFileSync(path.join(__dirname, 'topics.json'), 'utf8')); } catch (e) {}
+let VERSES = {};
+try { VERSES = JSON.parse(fs.readFileSync(path.join(__dirname, 'verses.json'), 'utf8')); } catch (e) {}
+const HMONTHS = ['Muḥarram', 'Ṣafar', "Rabī' al-Awwal", "Rabī' al-Ākhir", 'Jumādā al-Ūlā', 'Jumādā al-Ākhirah', 'Rajab', "Sha'bān", 'Ramaḍān', 'Shawwāl', "Dhū al-Qa'dah", 'Dhū al-Ḥijjah'];
+const hijri = d => {
+  try {
+    const o = {};
+    new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(d + 'T12:00:00Z')).forEach(x => { o[x.type] = x.value; });
+    return o.day && o.month && o.year ? o.day + ' ' + HMONTHS[parseInt(o.month, 10) - 1] + ' ' + o.year + ' AH' : '';
+  } catch (e) { return ''; }
+};
+const enhance = html => html
+  .replace(/<blockquote><p>([\s\S]*?)\s*\((\d{1,3}:\d{1,3})\)<\/p><\/blockquote>/g, (m, q, ref) => VERSES[ref]
+    ? '<blockquote class="verse"><span class="ar" lang="ar" dir="rtl">' + VERSES[ref].ar + '</span><p>' + q + '</p><span class="vref">' + VERSES[ref].n + ' · ' + ref + '</span></blockquote>'
+    : m)
+  .replace(/(<h([234])>sources<\/h\2>[\s\S]*)$/, '<section class="sources">$1</section>');
 fs.mkdirSync(POSTS, { recursive: true });
 const posts = fs.readdirSync(POSTS).filter(f => f.endsWith('.md')).map(f => parse(f)).filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
@@ -266,7 +281,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
 
 posts.forEach((p, i) => {
   const next = posts[i - 1], prev = posts[i + 1];
-  fs.writeFileSync(path.join(OUT, p.slug + '.html'), head(p.title + ' · Abdulsamad Yusuf', p.summary || p.title, '../') + `
+  fs.writeFileSync(path.join(OUT, p.slug + '.html'), head(p.title + ' · Abdulsamad Yusuf', p.summary || p.title, '../', '\n  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">') + `
   <main id="main">
     <article class="block blog-top" data-slug="${p.slug}">
       <div class="wrap post bp">
@@ -274,9 +289,9 @@ posts.forEach((p, i) => {
         <span class="bi-rib" aria-hidden="true"></span>
         <p class="crumb"><a href="index.html">~/blog</a></p>
         <h1 class="post-h">${esc(p.title)}</h1>
-        <p class="meta">${fmt(p.date)} · ${p.mins} min read</p>
+        <p class="meta">${fmt(p.date)}${hijri(p.date) ? ' · ' + hijri(p.date) : ''} · ${p.mins} min read</p>
         <div class="post-body">
-${p.html}
+${enhance(p.html)}
         </div>
         ${subBox}
         <nav class="post-nav" aria-label="More posts">

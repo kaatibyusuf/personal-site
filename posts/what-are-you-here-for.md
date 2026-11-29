@@ -96,3 +96,9 @@ you can claim yourself for yourself, but the claim cannot stop there, because yo
 when the question comes at the end, "what did you do with it?", the answer is not a résumé. it is a life that faced one direction from morning to night.
 
 that is the purpose of living. work it out in the days you have left, because none of them is yours except as a loan.
+
+## sources
+
+- the qur'an, on quran.com: [2:30](https://quran.com/2:30), [6:162](https://quran.com/6:162), [6:165](https://quran.com/6:165), [23:115](https://quran.com/23:115), [51:56](https://quran.com/51:56), [67:2](https://quran.com/67:2)
+- [jāmi' at-tirmidhī, no. 2417](https://sunnah.com/tirmidhi:2417), the narration of abū barzah al-aslamī
+- ibn taymiyyah, majmū' al-fatāwā, 10/149, on the meaning of 'ibādah
