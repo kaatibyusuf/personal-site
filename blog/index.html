@@ -25,6 +25,7 @@
         <a href="../index.html#projects">/projects</a>
         <a href="../index.html#writing">/writing</a>
         <a href="../blog/index.html">/blog</a>
+        <a href="../collections.html">/collections</a>
         <a href="../index.html#papers">/papers</a>
         <a href="../index.html#reading">/reading</a>
         <a href="../index.html#about">/about</a>
@@ -41,14 +42,21 @@
   <main id="main">
     <section class="block blog-top">
       <div class="wrap">
-        <h1 class="page-h">~/blog</h1>
-        <p class="prose">Notes on building software, learning and faith.</p>
-        <aside class="sub" aria-label="Subscribe by email">
+        <div class="book" id="book">
+          <button class="book-cover" id="bookCover" type="button" aria-label="Open the blog">
+            <span class="bc-top">notes on building software, learning and faith</span>
+            <span class="bc-mid"><span class="bc-t">~/blog</span><span class="bc-by">kaatib yusuf</span></span>
+            <span class="bc-open">7 posts · tap to open</span>
+          </button>
+          <div class="book-inner" id="bookInner">
+            <h1 class="page-h">~/blog</h1>
+            <p class="prose">Notes on building software, learning and faith.</p>
+            <aside class="sub" aria-label="Subscribe by email">
           <p class="sub-t">get new posts in your inbox</p>
           <p class="sub-d">one email when i publish something new. no spam, and you can unsubscribe anytime.</p>
           <a class="pill" href="https://kaatibyuusuf.substack.com/" target="_blank" rel="noopener">Subscribe by email</a>
         </aside>
-        <ul class="rows">
+            <ul class="rows">
           <li><a class="row" href="what-are-you-here-for.html"><span class="row-title">what are you here for?</span><span class="row-desc">time is the only thing we truly hold, and the qur'an says why we were given it. a long look at the purpose of living.</span><span class="row-tags">29 November 2026 · 6 min read</span></a></li>
           <li><a class="row" href="training-your-brain-to-do-hard-things.html"><span class="row-title">training your brain to do hard things</span><span class="row-desc">what the life of bilal ibn rabah and the research on persistence teach about doing hard things.</span><span class="row-tags">28 November 2026 · 8 min read</span></a></li>
           <li><a class="row" href="i-think-charles-darwin-lied.html"><span class="row-title">i think charles darwin lied</span><span class="row-desc">a critique of the law of natural selection, from darwin's own words, and what a muslim should make of it.</span><span class="row-tags">27 November 2026 · 10 min read</span></a></li>
@@ -57,9 +65,23 @@
           <li><a class="row" href="abdullah-ibn-umar-taught-me-discipline.html"><span class="row-title">abdullah ibn umar taught me discipline</span><span class="row-desc">lessons from the life of abdullah ibn umar on how to build a steady, disciplined life.</span><span class="row-tags">25 November 2026 · 12 min read</span></a></li>
           <li><a class="row" href="the-first-time-i-read-seneca.html"><span class="row-title">the first time i read seneca</span><span class="row-desc">a small book asked me a question i couldn't answer, and left me with hope instead of guilt.</span><span class="row-tags">24 November 2026 · 2 min read</span></a></li>
         </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+  <script>
+  (function () {
+    var b = document.getElementById('book'), c = document.getElementById('bookCover');
+    if (!b || !c) return;
+    try { if (sessionStorage.getItem('bookopen')) b.classList.add('open', 'instant'); } catch (e) {}
+    c.addEventListener('click', function () {
+      b.classList.add('open');
+      try { sessionStorage.setItem('bookopen', '1'); } catch (e) {}
+      setTimeout(function () { c.style.display = 'none'; }, 1200);
+    });
+  })();
+  </script>
   <footer class="foot"><div class="wrap">© 2026 Abdulsamad Yusuf</div></footer>
   <script src="../script.js"></script>
 </body>

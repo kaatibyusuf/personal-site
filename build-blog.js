@@ -35,8 +35,8 @@ function markdown(src) {
   return out.join('\n');
 }
 
-function parse(file) {
-  const raw = fs.readFileSync(path.join(POSTS, file), 'utf8').replace(/^﻿/, ''), meta = {}; let body = raw;
+function parse(file, dir = POSTS) {
+  const raw = fs.readFileSync(path.join(dir, file), 'utf8').replace(/^﻿/, ''), meta = {}; let body = raw;
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (m) { body = raw.slice(m[0].length); m[1].split(/\r?\n/).forEach(l => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1].toLowerCase()] = k[2].trim().replace(/^["']|["']$/g, ''); }); }
   const slug = file.replace(/\.md$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -72,6 +72,7 @@ const head = (title, desc, rel, extra = '') => `<!DOCTYPE html>
         <a href="${rel}index.html#projects">/projects</a>
         <a href="${rel}index.html#writing">/writing</a>
         <a href="${rel}blog/index.html">/blog</a>
+        <a href="${rel}collections.html">/collections</a>
         <a href="${rel}index.html#papers">/papers</a>
         <a href="${rel}index.html#reading">/reading</a>
         <a href="${rel}index.html#about">/about</a>
@@ -99,7 +100,7 @@ const foot = rel => `
 `;
 
 fs.mkdirSync(POSTS, { recursive: true });
-const posts = fs.readdirSync(POSTS).filter(f => f.endsWith('.md')).map(parse).filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+const posts = fs.readdirSync(POSTS).filter(f => f.endsWith('.md')).map(f => parse(f)).filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 
 const list = posts.length ? '<ul class="rows">' + posts.map(p => `
@@ -108,13 +109,34 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
   <main id="main">
     <section class="block blog-top">
       <div class="wrap">
-        <h1 class="page-h">~/blog</h1>
-        <p class="prose">Notes on building software, learning and faith.</p>
-        ${subBox}
-        ${list}
+        <div class="book" id="book">
+          <button class="book-cover" id="bookCover" type="button" aria-label="Open the blog">
+            <span class="bc-top">notes on building software, learning and faith</span>
+            <span class="bc-mid"><span class="bc-t">~/blog</span><span class="bc-by">kaatib yusuf</span></span>
+            <span class="bc-open">${posts.length} ${posts.length === 1 ? 'post' : 'posts'} · tap to open</span>
+          </button>
+          <div class="book-inner" id="bookInner">
+            <h1 class="page-h">~/blog</h1>
+            <p class="prose">Notes on building software, learning and faith.</p>
+            ${subBox}
+            ${list}
+          </div>
+        </div>
       </div>
     </section>
-  </main>` + foot('../'));
+  </main>
+  <script>
+  (function () {
+    var b = document.getElementById('book'), c = document.getElementById('bookCover');
+    if (!b || !c) return;
+    try { if (sessionStorage.getItem('bookopen')) b.classList.add('open', 'instant'); } catch (e) {}
+    c.addEventListener('click', function () {
+      b.classList.add('open');
+      try { sessionStorage.setItem('bookopen', '1'); } catch (e) {}
+      setTimeout(function () { c.style.display = 'none'; }, 1200);
+    });
+  })();
+  </script>` + foot('../'));
 
 posts.forEach((p, i) => {
   const next = posts[i - 1], prev = posts[i + 1];
@@ -144,6 +166,62 @@ ${posts.map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slu
 </channel></rss>
 `);
 console.log('Built ' + posts.length + ' post' + (posts.length === 1 ? '' : 's') + ' into blog/');
+
+/* ---- collections: entries/<group>/*.md  ->  collections.html + collections/<group>/<slug>.html ---- */
+const ENTRIES = path.join(ROOT, 'entries'), CDIR = path.join(ROOT, 'collections');
+const GROUPS = [
+  { id: 'poems', name: 'Poems', note: 'Verse, one poem to an entry.', verse: true },
+  { id: 'stories', name: 'Short stories', note: 'Fiction and parables.' },
+  { id: 'talks', name: 'Talks and khutbahs', note: 'Notes and texts from talks, webinars and khutbahs.' }
+];
+const verseHtml = src => src.replace(/\r\n/g, '\n').split(/\n\s*\n/).filter(b => b.trim()).map(b => '<p class="verse">' + b.split('\n').map(l => inline(l.trimEnd())).join('<br>\n') + '</p>').join('\n');
+fs.rmSync(CDIR, { recursive: true, force: true });
+const gdata = GROUPS.map(g => {
+  const dir = path.join(ENTRIES, g.id);
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.md') && !f.startsWith('_')).sort() : [];
+  const items = files.map(f => {
+    const e = parse(f, dir); const raw = fs.readFileSync(path.join(dir, f), 'utf8');
+    if (g.verse) { const b = raw.replace(/^﻿/, '').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, ''); e.html = verseHtml(b); }
+    if (!/^title:/m.test(raw)) { const w = raw.replace(/^---[\s\S]*?---\s*/, '').split(/\s+/).filter(Boolean); e.title = w.slice(0, 6).join(' ') + (w.length > 6 ? '…' : ''); }
+    return e;
+  }).filter(e => !e.draft);
+  return Object.assign({}, g, { items });
+});
+const withItems = gdata.filter(g => g.items.length);
+gdata.forEach(g => g.items.forEach((e, i) => {
+  fs.mkdirSync(path.join(CDIR, g.id), { recursive: true });
+  const prev = g.items[i - 1], next = g.items[i + 1];
+  fs.writeFileSync(path.join(CDIR, g.id, e.slug + '.html'), head(e.title + ' · Abdulsamad Yusuf', e.summary || e.title, '../../') + `
+  <main id="main">
+    <article class="block blog-top">
+      <div class="wrap post">
+        <p class="crumb"><a href="../../collections.html#${g.id}">~/collections</a> / ${esc(g.name.toLowerCase())}</p>
+        <h1 class="post-h">${esc(e.title)}</h1>
+        <div class="post-body">
+${e.html}
+        </div>
+        <nav class="post-nav" aria-label="More in ${esc(g.name)}">
+          ${prev ? `<a href="${prev.slug}.html"><span class="muted">Previous</span>${esc(prev.title)}</a>` : '<span></span>'}
+          ${next ? `<a class="r" href="${next.slug}.html"><span class="muted">Next</span>${esc(next.title)}</a>` : '<span></span>'}
+        </nav>
+      </div>
+    </article>
+  </main>` + foot('../../'));
+}));
+fs.writeFileSync(path.join(ROOT, 'collections.html'), head('Collections · Abdulsamad Yusuf', 'Poems, short stories, talks and khutbahs by Abdulsamad Yusuf (Kaatib Yusuf).', '') + `
+  <main id="main">
+    <section class="block blog-top">
+      <div class="wrap">
+        <p class="crumb"><a href="index.html#collections">~/collections</a></p>
+        <h1 class="page-h">collections</h1>
+        <p class="prose">Smaller pieces that sit beside the blog, grouped by kind.</p>
+${gdata.map(g => `        <h2 class="shelf-h" id="${g.id}">${esc(g.name)}</h2>
+` + (g.items.length ? '        <ul class="rows">' + g.items.map(e => `
+          <li><a class="row" href="collections/${g.id}/${e.slug}.html"><span class="row-title">${esc(e.title)}</span>${e.summary ? '<span class="row-desc">' + esc(e.summary) + '</span>' : ''}</a></li>`).join('') + '\n        </ul>' : `        <p class="prose muted">${esc(g.note)} The first entries are coming.</p>`)).join('\n')}
+      </div>
+    </section>
+  </main>` + foot(''));
+console.log('Collections: ' + gdata.map(g => g.id + ' ' + g.items.length).join(', '));
 
 // Keep the "latest post" line on the homepage current
 if (posts.length) {

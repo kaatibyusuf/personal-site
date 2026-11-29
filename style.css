@@ -233,3 +233,38 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 .nf { max-width: 52ch; }
 .nf .page-h { margin-bottom: 20px; }
 
+
+/* collections */
+.verse { margin: 0 0 1.6em; line-height: 1.8; }
+.shelf-h + .prose.muted { margin-top: 0; }
+
+/* book cover */
+.book { position: relative; perspective: 1800px; overflow-x: clip; }
+.book-cover { display: none; }
+.js .book-cover {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  width: min(340px, 100%); aspect-ratio: 3 / 4; margin: 8px auto 0; padding: 30px 28px 26px 48px;
+  background: var(--accent); color: var(--bg); border: 0; border-radius: 3px 10px 10px 3px;
+  box-shadow: inset 16px 0 0 rgba(0, 0, 0, .2); text-align: left; font: inherit; cursor: pointer;
+  transform-origin: left center; backface-visibility: hidden;
+  transition: transform 1s cubic-bezier(.6, .05, .2, 1), opacity .4s ease .7s;
+}
+.js .book-cover:hover { transform: rotateY(-8deg); }
+.js .book-cover:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.bc-top { font-size: 13.5px; line-height: 1.6; opacity: .85; }
+.bc-mid { display: block; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; padding: 22px 0; }
+.bc-t { display: block; font-size: clamp(34px, 9vw, 44px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.bc-by { display: block; margin-top: 10px; font-size: 14px; opacity: .85; }
+.bc-open { font-size: 13px; opacity: .85; }
+.js .book:not(.open) .book-inner { display: none; }
+.js .book:not(.open) { padding-bottom: 32px; }
+.js .book.open { display: grid; }
+.js .book.open > * { grid-area: 1 / 1; }
+.js .book.open .book-cover { transform: rotateY(-165deg); opacity: 0; pointer-events: none; }
+.js .book.open .book-inner { animation: pagein .7s ease .5s both; }
+.js .book.instant .book-cover { display: none; }
+.js .book.instant .book-inner { animation: none; }
+@keyframes pagein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .book-cover, .js .book.open .book-inner { transition: none; animation: none; }
+}
