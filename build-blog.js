@@ -129,11 +129,12 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
   (function () {
     var b = document.getElementById('book'), c = document.getElementById('bookCover');
     if (!b || !c) return;
-    try { if (sessionStorage.getItem('bookopen')) b.classList.add('open', 'instant'); } catch (e) {}
     c.addEventListener('click', function () {
       b.classList.add('open');
-      try { sessionStorage.setItem('bookopen', '1'); } catch (e) {}
       setTimeout(function () { c.style.display = 'none'; }, 1200);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { b.classList.remove('open'); c.style.display = ''; }
     });
   })();
   </script>` + foot('../'));

@@ -19,35 +19,35 @@ each of those questions assumes an answer to a larger one that was never settled
 
 length is luck, and quality is a decision. to live long you need only fate, but to live rightly you need the soul. a short life lived well is complete, and a long life lived badly is only long.
 
-right living still needs a standard. right according to what? reason alone gives a standard that shifts with every age and every mood. revelation gives one that comes from the one who made the person asking.
+right living still needs a standard. right according to what? reason alone gives a standard that shifts with every age and every mood. revelation gives one that comes from the One who made the person asking.
 
 ## what the creator said
 
-allah says in sūratul-dhāriyāt: "i did not create the jinn and mankind except to worship me" (51:56).
+Allah says in sūratul-dhāriyāt: "I did not create the jinn and mankind except to worship Me" (51:56).
 
 the grammar of the verse closes a door. it does not say that worship is one of the reasons we were made. it says nothing else is the reason. whatever else your life contains, this is what it is for.
 
-elsewhere in the qur'an the same fact comes as a rebuke to a mind that drifts: "did you think that we created you without purpose, and that you would not be brought back to us?" (23:115). aimlessness is not presented as a misfortune. it is a wrong way of thinking.
+elsewhere in the qur'an the same fact comes as a rebuke to a mind that drifts: "did you think that We created you without purpose, and that you would not be brought back to Us?" (23:115). aimlessness is not presented as a misfortune. it is a wrong way of thinking.
 
 ## what worship means
 
-hearing the word "worship," many people picture a prayer mat and a corner of the week. that picture is too small. ibn taymiyyah defined 'ibādah as a comprehensive term for everything allah loves and is pleased with, in speech and in action, inward and outward.
+hearing the word "worship," many people picture a prayer mat and a corner of the week. that picture is too small. ibn taymiyyah defined 'ibādah as a comprehensive term for everything Allah loves and is pleased with, in speech and in action, inward and outward.
 
 the definition has three consequences.
 
 first, it reaches the heart. love, fear, hope, trust, gratitude and patience are acts of worship before the body moves at all.
 
-second, it reaches the hands. the honest sale, the debt repaid on time, the neighbour fed and the orphan's school fees paid are all worship when done for allah's sake.
+second, it reaches the hands. the honest sale, the debt repaid on time, the neighbour fed and the orphan's school fees paid are all worship when done for Allah's sake.
 
-third, it reaches the whole of a day. allah commands the prophet ﷺ to say: "indeed my prayer, my sacrifice, my living and my dying are for allah, lord of the worlds" (6:162). the verse puts living and dying beside prayer, which means no part of life sits outside it.
+third, it reaches the whole of a day. Allah commands the prophet ﷺ to say: "indeed my prayer, my sacrifice, my living and my dying are for Allah, Lord of the worlds" (6:162). the verse puts living and dying beside prayer, which means no part of life sits outside it.
 
 the purpose of living, then, is not a task added to your schedule. it is the name for the direction in which everything on your schedule faces.
 
 ## the trust
 
-the qur'an gives a second description of what we are. allah told the angels, "i will make upon the earth a successive authority" (2:30). in another place he says he made you successors on the earth and raised some above others in rank, "that he may try you through what he has given you" (6:165).
+the qur'an gives a second description of what we are. Allah told the angels, "I will make upon the earth a successive authority" (2:30). in another place He says He made you successors on the earth and raised some above others in rank, "that He may try you through what He has given you" (6:165).
 
-taken together, these verses describe our position. we are not owners. we hold the earth, our talents, our wealth and our years in trust, and a trust is something that gets accounted for. sūratul-mulk gives the reason death and life were created: "that he may test you, which of you is best in deed" (67:2).
+taken together, these verses describe our position. we are not owners. we hold the earth, our talents, our wealth and our years in trust, and a trust is something that gets accounted for. sūratul-mulk gives the reason death and life were created: "that He may test you, which of you is best in deed" (67:2).
 
 notice the word. it is not "most in deed." the test measures how well you acted, not how many hours you were handed.
 
@@ -75,7 +75,7 @@ last, keep the end in view. death clears the mind, and the qur'an keeps returnin
 
 ## what remains
 
-you can claim yourself for yourself, but the claim cannot stop there, because you did not make yourself. you belong to the one who made you, and the hours you hold are his trust placed in your hands.
+you can claim yourself for yourself, but the claim cannot stop there, because you did not make yourself. you belong to the One who made you, and the hours you hold are His trust placed in your hands.
 
 when the question comes at the end, "what did you do with it?", the answer is not a résumé. it is a life that faced one direction from morning to night.
 
