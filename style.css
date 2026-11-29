@@ -398,3 +398,6 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 .listen button:focus-visible, .vcopy:focus-visible, .qcopy:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media print { .listen, .vcopy, .qcopy { display: none !important; } }
 .listen.on { position: sticky; top: 0; z-index: 40; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.row-more { margin: -12px 0 24px; font-size: 13.5px; color: var(--muted); }
+.row-more a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.row-more a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
