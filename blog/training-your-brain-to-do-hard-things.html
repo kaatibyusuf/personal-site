@@ -40,8 +40,10 @@
   </header>
 
   <main id="main">
-    <article class="block blog-top">
-      <div class="wrap post">
+    <article class="block blog-top" data-slug="training-your-brain-to-do-hard-things">
+      <div class="wrap post bp">
+       <div class="paper">
+        <span class="bi-rib" aria-hidden="true"></span>
         <p class="crumb"><a href="index.html">~/blog</a></p>
         <h1 class="post-h">training your brain to do hard things</h1>
         <p class="meta">28 November 2026 · 8 min read</p>
@@ -97,6 +99,7 @@
           <a href="i-think-charles-darwin-lied.html"><span class="muted">Older</span>i think charles darwin lied</a>
           <a class="r" href="what-are-you-here-for.html"><span class="muted">Newer</span>what are you here for?</a>
         </nav>
+       </div>
       </div>
     </article>
   </main>
@@ -131,6 +134,54 @@
       setTimeout(function () { location.href = a.href; }, 460);
     });
     window.addEventListener('pageshow', function (e) { if (e.persisted) { main.classList.remove('turn-out'); } });
+  })();
+  (function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function get(k) { try { var v = parseFloat(localStorage.getItem('bm:' + k)); return isNaN(v) ? 0 : v; } catch (e) { return 0; } }
+    function set(k, v) { try { if (v === null) localStorage.removeItem('bm:' + k); else localStorage.setItem('bm:' + k, String(v)); } catch (e) {} }
+    var rows = document.querySelectorAll('.rows li[data-slug]');
+    for (var i = 0; i < rows.length; i++) {
+      var f = get(rows[i].getAttribute('data-slug')), t = rows[i].querySelector('.row-title');
+      if (t && f > 0.05 && f < 0.97) { var c = document.createElement('span'); c.className = 'cont'; c.textContent = 'continue · ' + Math.round(f * 100) + '%'; t.appendChild(c); }
+    }
+    var art = document.querySelector('article[data-slug]');
+    if (!art) return;
+    var slug = art.getAttribute('data-slug'), body = art.querySelector('.post-body'), meta = art.querySelector('.meta');
+    if (!body) return;
+    var hs = body.querySelectorAll('h2, h3');
+    if (hs.length >= 3) {
+      var nav = document.createElement('nav'), ol = '', used = {};
+      nav.className = 'toc'; nav.setAttribute('aria-label', 'Contents');
+      for (var j = 0; j < hs.length; j++) {
+        var id = (hs[j].textContent || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'part';
+        if (used[id]) id += '-' + (++used[id]); else used[id] = 1;
+        hs[j].id = id;
+        ol += '<li><a href="#' + id + '">' + hs[j].innerHTML + '</a></li>';
+      }
+      nav.innerHTML = '<p class="toc-h">contents</p><ol>' + ol + '</ol>';
+      body.parentNode.insertBefore(nav, body);
+    }
+    var bar = document.createElement('div');
+    bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    function geo() { var top = body.getBoundingClientRect().top + window.scrollY; return { top: top, len: Math.max(1, body.offsetHeight - window.innerHeight) }; }
+    function frac() { var g = geo(); return Math.min(1, Math.max(0, (window.scrollY - g.top) / g.len)); }
+    var timer;
+    function onScroll() {
+      var f = frac(); bar.style.width = (f * 100) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (f > 0.97) set(slug, null); else if (f > 0.03) set(slug, f.toFixed(3)); }, 400);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    var f0 = get(slug);
+    if (f0 > 0.05 && f0 < 0.97 && meta) {
+      var r = document.createElement('p');
+      r.className = 'resume';
+      r.innerHTML = '<button type="button" class="rs-go">continue where you left off · ' + Math.round(f0 * 100) + '%</button><button type="button" class="rs-no">start over</button>';
+      meta.parentNode.insertBefore(r, meta.nextSibling);
+      var smooth = calm ? 'auto' : 'smooth';
+      r.querySelector('.rs-go').addEventListener('click', function () { var g = geo(); window.scrollTo({ top: g.top + f0 * g.len, behavior: smooth }); r.remove(); });
+      r.querySelector('.rs-no').addEventListener('click', function () { set(slug, null); r.remove(); });
+    }
   })();
   </script>
 </body>

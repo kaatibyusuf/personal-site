@@ -125,6 +125,54 @@ const foot = rel => `
     });
     window.addEventListener('pageshow', function (e) { if (e.persisted) { main.classList.remove('turn-out'); } });
   })();
+  (function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function get(k) { try { var v = parseFloat(localStorage.getItem('bm:' + k)); return isNaN(v) ? 0 : v; } catch (e) { return 0; } }
+    function set(k, v) { try { if (v === null) localStorage.removeItem('bm:' + k); else localStorage.setItem('bm:' + k, String(v)); } catch (e) {} }
+    var rows = document.querySelectorAll('.rows li[data-slug]');
+    for (var i = 0; i < rows.length; i++) {
+      var f = get(rows[i].getAttribute('data-slug')), t = rows[i].querySelector('.row-title');
+      if (t && f > 0.05 && f < 0.97) { var c = document.createElement('span'); c.className = 'cont'; c.textContent = 'continue · ' + Math.round(f * 100) + '%'; t.appendChild(c); }
+    }
+    var art = document.querySelector('article[data-slug]');
+    if (!art) return;
+    var slug = art.getAttribute('data-slug'), body = art.querySelector('.post-body'), meta = art.querySelector('.meta');
+    if (!body) return;
+    var hs = body.querySelectorAll('h2, h3');
+    if (hs.length >= 3) {
+      var nav = document.createElement('nav'), ol = '', used = {};
+      nav.className = 'toc'; nav.setAttribute('aria-label', 'Contents');
+      for (var j = 0; j < hs.length; j++) {
+        var id = (hs[j].textContent || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'part';
+        if (used[id]) id += '-' + (++used[id]); else used[id] = 1;
+        hs[j].id = id;
+        ol += '<li><a href="#' + id + '">' + hs[j].innerHTML + '</a></li>';
+      }
+      nav.innerHTML = '<p class="toc-h">contents</p><ol>' + ol + '</ol>';
+      body.parentNode.insertBefore(nav, body);
+    }
+    var bar = document.createElement('div');
+    bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    function geo() { var top = body.getBoundingClientRect().top + window.scrollY; return { top: top, len: Math.max(1, body.offsetHeight - window.innerHeight) }; }
+    function frac() { var g = geo(); return Math.min(1, Math.max(0, (window.scrollY - g.top) / g.len)); }
+    var timer;
+    function onScroll() {
+      var f = frac(); bar.style.width = (f * 100) + '%';
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (f > 0.97) set(slug, null); else if (f > 0.03) set(slug, f.toFixed(3)); }, 400);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    var f0 = get(slug);
+    if (f0 > 0.05 && f0 < 0.97 && meta) {
+      var r = document.createElement('p');
+      r.className = 'resume';
+      r.innerHTML = '<button type="button" class="rs-go">continue where you left off · ' + Math.round(f0 * 100) + '%</button><button type="button" class="rs-no">start over</button>';
+      meta.parentNode.insertBefore(r, meta.nextSibling);
+      var smooth = calm ? 'auto' : 'smooth';
+      r.querySelector('.rs-go').addEventListener('click', function () { var g = geo(); window.scrollTo({ top: g.top + f0 * g.len, behavior: smooth }); r.remove(); });
+      r.querySelector('.rs-no').addEventListener('click', function () { set(slug, null); r.remove(); });
+    }
+  })();
   </script>
 </body>
 </html>
@@ -135,7 +183,7 @@ const posts = fs.readdirSync(POSTS).filter(f => f.endsWith('.md')).map(f => pars
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 
 const list = posts.length ? '<ul class="rows">' + posts.map((p, i) => `
-          <li${i === 0 && (Date.now() - new Date(p.date + 'T00:00:00Z')) < 14 * 864e5 ? ' class="fresh"' : ''}><a class="row" href="${p.slug}.html"><span class="row-title">${esc(p.title)}</span>${p.summary ? '<span class="row-desc">' + esc(p.summary) + '</span>' : ''}<span class="row-tags">${fmt(p.date)} · ${p.mins} min read</span></a></li>`).join('') + '\n        </ul>' : '<p class="prose">No posts yet. Check back soon.</p>';
+          <li${i === 0 && (Date.now() - new Date(p.date + 'T00:00:00Z')) < 14 * 864e5 ? ' class="fresh"' : ''} data-slug="${p.slug}"><a class="row" href="${p.slug}.html"><span class="row-title">${esc(p.title)}</span>${p.summary ? '<span class="row-desc">' + esc(p.summary) + '</span>' : ''}<span class="row-tags">${fmt(p.date)} · ${p.mins} min read</span></a></li>`).join('') + '\n        </ul>' : '<p class="prose">No posts yet. Check back soon.</p>';
 fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 'Notes on building software, learning and faith by Abdulsamad Yusuf (Kaatib Yusuf).', '../', '\n  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">') + `
   <main id="main">
     <section class="block blog-top">
@@ -189,8 +237,10 @@ posts.forEach((p, i) => {
   const next = posts[i - 1], prev = posts[i + 1];
   fs.writeFileSync(path.join(OUT, p.slug + '.html'), head(p.title + ' · Abdulsamad Yusuf', p.summary || p.title, '../') + `
   <main id="main">
-    <article class="block blog-top">
-      <div class="wrap post">
+    <article class="block blog-top" data-slug="${p.slug}">
+      <div class="wrap post bp">
+       <div class="paper">
+        <span class="bi-rib" aria-hidden="true"></span>
         <p class="crumb"><a href="index.html">~/blog</a></p>
         <h1 class="post-h">${esc(p.title)}</h1>
         <p class="meta">${fmt(p.date)} · ${p.mins} min read</p>
@@ -202,6 +252,7 @@ ${p.html}
           ${prev ? `<a href="${prev.slug}.html"><span class="muted">Older</span>${esc(prev.title)}</a>` : '<span></span>'}
           ${next ? `<a class="r" href="${next.slug}.html"><span class="muted">Newer</span>${esc(next.title)}</a>` : '<span></span>'}
         </nav>
+       </div>
       </div>
     </article>
   </main>` + foot('../'));
@@ -264,7 +315,7 @@ fs.writeFileSync(path.join(ROOT, 'collections.html'), head('Collections · Abdul
         <p class="prose">Smaller pieces that sit beside the blog, grouped by kind.</p>
 ${gdata.map(g => `        <h2 class="shelf-h" id="${g.id}">${esc(g.name)}</h2>
 ` + (g.items.length ? '        <ul class="rows">' + g.items.map(e => `
-          <li${(Date.now() - new Date(p.date + 'T00:00:00Z')) < 14 * 864e5 ? ' class="fresh"' : ''}><a class="row" href="collections/${g.id}/${e.slug}.html"><span class="row-title">${esc(e.title)}</span>${e.summary ? '<span class="row-desc">' + esc(e.summary) + '</span>' : ''}</a></li>`).join('') + '\n        </ul>' : `        <p class="prose muted">${esc(g.note)} The first entries are coming.</p>`)).join('\n')}
+          <li><a class="row" href="collections/${g.id}/${e.slug}.html"><span class="row-title">${esc(e.title)}</span>${e.summary ? '<span class="row-desc">' + esc(e.summary) + '</span>' : ''}</a></li>`).join('') + '\n        </ul>' : `        <p class="prose muted">${esc(g.note)} The first entries are coming.</p>`)).join('\n')}
       </div>
     </section>
   </main>` + foot(''));
