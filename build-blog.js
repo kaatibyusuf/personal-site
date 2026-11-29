@@ -99,14 +99,26 @@ const foot = rel => `
   (function () {
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function soundOn() { try { return localStorage.getItem('booksound') === 'on'; } catch (e) { return false; } }
+    var sfx;
+    function makeWav() {
+      var sr = 22050, n = Math.floor(sr * 0.34), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+      function w(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      var a = 0, b = 0;
+      for (var i = 0; i < n; i++) {
+        var t = i / n, env = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 2), r = Math.random() * 2 - 1;
+        a += 0.35 * (r - a); b += 0.05 * (a - b);
+        v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, (a - b) * env * 0.9)) * 32767, true);
+      }
+      return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    }
     window.bookPaper = function () {
       if (!soundOn()) return;
       try {
-        var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), n = Math.floor(ac.sampleRate * 0.32), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
-        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
-        var src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-        src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 0.7; g.gain.value = 0.07;
-        src.connect(f); f.connect(g); g.connect(ac.destination); src.start(); setTimeout(function () { ac.close(); }, 600);
+        if (!sfx) { sfx = new Audio(makeWav()); sfx.preload = 'auto'; }
+        sfx.currentTime = 0;
+        var pr = sfx.play(); if (pr && pr.catch) pr.catch(function () {});
       } catch (e) {}
     };
     var main = document.getElementById('main');
@@ -201,17 +213,19 @@ const enhance = html => html
   .replace(/<blockquote><p>([\s\S]*?)\s*\((\d{1,3}:\d{1,3})\)<\/p><\/blockquote>/g, (m, q, ref) => VERSES[ref]
     ? '<blockquote class="verse"><span class="ar" lang="ar" dir="rtl">' + VERSES[ref].ar + '</span><p>' + q + '</p><span class="vref">' + VERSES[ref].n + ' · ' + ref + '</span></blockquote>'
     : m)
-  .replace(/(<h([234])>sources<\/h\2>[\s\S]*)$/, '<section class="sources">$1</section>');
+  .replace(/(<h([234])>sources<\/h\2>[\s\S]*)$/, '<section class="sources">$1</section>')
+  .replace(/^[\s\S]*$/, m => /<h2[ >]/.test(m) ? m : m.replace(/<h3>/g, '<h2 class="sh">').replace(/<\/h3>/g, '</h2>').replace(/<h4>/g, '<h3 class="sh">').replace(/<\/h4>/g, '</h3>'));
 fs.mkdirSync(POSTS, { recursive: true });
 const posts = fs.readdirSync(POSTS).filter(f => f.endsWith('.md')).map(f => parse(f)).filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 
 const list = posts.length ? '<ul class="rows">' + posts.map((p, i) => `
           <li${i === 0 && (Date.now() - new Date(p.date + 'T00:00:00Z')) < 14 * 864e5 ? ' class="fresh"' : ''} data-slug="${p.slug}" data-topic="${esc(TOPICS[p.slug] || '')}"><a class="row" href="${p.slug}.html"><span class="row-title">${esc(p.title)}</span>${p.summary ? '<span class="row-desc">' + esc(p.summary) + '</span>' : ''}<span class="row-tags">${fmt(p.date)} · ${p.mins} min read${TOPICS[p.slug] ? ' · ' + esc(TOPICS[p.slug]) : ''}</span></a></li>`).join('') + '\n        </ul>' : '<p class="prose">No posts yet. Check back soon.</p>';
-fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 'Notes on building software, learning and faith by Abdulsamad Yusuf (Kaatib Yusuf).', '../', '\n  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">') + `
+fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 'Notes on building software, learning and faith by Abdulsamad Yusuf (Kaatib Yusuf).', '../') + `
   <main id="main">
     <section class="block blog-top">
       <div class="wrap">
+        <h1 class="sr-only">blog</h1>
         <div class="book" id="book">
           <div class="book-stack" id="bookStack">
             <button class="book-cover" id="bookCover" type="button" aria-label="Open the blog">
@@ -224,16 +238,16 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
               <span class="bc-rib"></span>
             </button>
           </div>
-          <button class="book-snd" id="bookSnd" type="button" aria-pressed="false">sound: off</button>
+          <button class="book-snd" id="bookSnd" type="button" aria-label="Page sound" aria-pressed="false">sound: off</button>
           <div class="book-inner" id="bookInner">
             <span class="bi-rib" aria-hidden="true"></span>
-            <h1 class="page-h">~/blog</h1>
+            <p class="page-h" aria-hidden="true">~/blog</p>
             <p class="prose">Notes on building software, learning and faith.</p>
             ${subBox}
-            <div class="finder">
+            <div class="finder" role="search">
               <input class="srch" id="srch" type="search" placeholder="find a post" aria-label="Find a post" autocomplete="off">
-              <div class="chips" id="chips" role="group" aria-label="Topics"><button type="button" class="chip on" data-t="">all</button>${[...new Set(posts.map(p => TOPICS[p.slug]).filter(Boolean))].sort().map(t => `<button type="button" class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-              <p class="nomatch" id="nomatch" hidden>nothing matches that</p>
+              <div class="chips" id="chips" role="group" aria-label="Topics"><button type="button" class="chip on" aria-pressed="true" data-t="">all</button>${[...new Set(posts.map(p => TOPICS[p.slug]).filter(Boolean))].sort().map(t => `<button type="button" class="chip" aria-pressed="false" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+              <p class="nomatch" id="nomatch" role="status" hidden>nothing matches that</p>
             </div>
             ${list}
           </div>
@@ -265,13 +279,14 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
       var t = e.target.getAttribute && e.target.getAttribute('data-t');
       if (t === null || t === undefined) return;
       topic = t; var bs = chips.querySelectorAll('.chip');
-      for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === e.target);
+      for (var i = 0; i < bs.length; i++) { bs[i].classList.toggle('on', bs[i] === e.target); bs[i].setAttribute('aria-pressed', bs[i] === e.target ? 'true' : 'false'); }
       filt();
     });
-    c.addEventListener('click', function () {
+    c.addEventListener('click', function (e) {
       if (window.bookPaper) window.bookPaper();
       b.classList.add('open');
-      setTimeout(function () { st.style.display = 'none'; }, 1200);
+      var kb = e && e.detail === 0;
+      setTimeout(function () { st.style.display = 'none'; if (kb) { var bi = document.getElementById('bookInner'); bi.setAttribute('tabindex', '-1'); bi.focus({ preventScroll: true }); } }, 1200);
     });
     window.addEventListener('pageshow', function (e) {
       if (e.persisted) { b.classList.remove('open'); st.style.display = ''; }
@@ -281,7 +296,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
 
 posts.forEach((p, i) => {
   const next = posts[i - 1], prev = posts[i + 1];
-  fs.writeFileSync(path.join(OUT, p.slug + '.html'), head(p.title + ' · Abdulsamad Yusuf', p.summary || p.title, '../', '\n  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">') + `
+  fs.writeFileSync(path.join(OUT, p.slug + '.html'), head(p.title + ' · Abdulsamad Yusuf', p.summary || p.title, '../') + `
   <main id="main">
     <article class="block blog-top" data-slug="${p.slug}">
       <div class="wrap post bp">

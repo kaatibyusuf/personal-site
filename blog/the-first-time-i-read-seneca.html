@@ -15,7 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);})();</script>
   <link rel="stylesheet" href="../style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -79,14 +78,26 @@
   (function () {
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function soundOn() { try { return localStorage.getItem('booksound') === 'on'; } catch (e) { return false; } }
+    var sfx;
+    function makeWav() {
+      var sr = 22050, n = Math.floor(sr * 0.34), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+      function w(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      var a = 0, b = 0;
+      for (var i = 0; i < n; i++) {
+        var t = i / n, env = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 2), r = Math.random() * 2 - 1;
+        a += 0.35 * (r - a); b += 0.05 * (a - b);
+        v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, (a - b) * env * 0.9)) * 32767, true);
+      }
+      return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    }
     window.bookPaper = function () {
       if (!soundOn()) return;
       try {
-        var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), n = Math.floor(ac.sampleRate * 0.32), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
-        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
-        var src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-        src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 0.7; g.gain.value = 0.07;
-        src.connect(f); f.connect(g); g.connect(ac.destination); src.start(); setTimeout(function () { ac.close(); }, 600);
+        if (!sfx) { sfx = new Audio(makeWav()); sfx.preload = 'auto'; }
+        sfx.currentTime = 0;
+        var pr = sfx.play(); if (pr && pr.catch) pr.catch(function () {});
       } catch (e) {}
     };
     var main = document.getElementById('main');

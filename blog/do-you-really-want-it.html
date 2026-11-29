@@ -15,7 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);})();</script>
   <link rel="stylesheet" href="../style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,33 +52,33 @@
 <p>i start with them because they are the best teachers of wanting that i know. and because there is a question i have been carrying, and i want to put it to you the way an older man puts a question to a younger one on a long road.</p>
 <p>you say you want success. do you really want it?</p>
 <p>don't answer quickly. most people answer in one breath, and that is the problem. a thing that is truly wanted is never said in one breath. it is paid for, slowly, in days nobody sees.</p>
-<h3>the wish and the want</h3>
+<h2 class="sh">the wish and the want</h2>
 <p>you will say: but i do want it. i think about it every day.</p>
 <p>thinking about a thing is not the same as wanting it. a man who wants bread does not sit thinking about bread. he gets up and bakes. a wish is something you hold. a want is something that moves your hands.</p>
 <p>seneca says, in one of his letters, that no wind is favourable to a sailor who does not know which harbour he is sailing to. i think about this whenever i hear someone say &quot;i want to be successful&quot;. that is a sailor shouting that he wants wind. wind to where?</p>
 <p>success is not a harbour. it is a word we use so we don't have to decide. success at what? by whose measure? to be seen, or to be useful? to be rich, or to be free? these are not the same road, and some of them run in opposite directions. a man who has not chosen will spend his best years walking half of one road, then half of another, and call it ambition.</p>
 <p>so before anything else, name the harbour. say it in one plain sentence, one a child could understand. if you can't, you don't yet want success. you want to feel like someone who has it.</p>
-<h3>what the rabbits know</h3>
+<h2 class="sh">what the rabbits know</h2>
 <p>my rabbits eat all day. there's always more, and they are never full. and every shadow, every sudden sound, sends them running into a corner.</p>
 <p>i see in them the man who wants everything. always eating, never fed, always afraid. his hunger has no direction, so it can never be satisfied. seneca writes that it is not the man who has too little who is poor, but the man who craves more. the rabbit has a full bowl and a frightened heart.</p>
 <p>watch yourself for this. if every new thing makes you hungry, a new course, a new business, a new person's success, you don't have too little. you have an appetite with no harbour.</p>
-<h3>what the chickens know</h3>
+<h2 class="sh">what the chickens know</h2>
 <p>the chickens have no idea what a market is. they have never heard of a strategy. each day they do the same small things: scratch the ground, peck, wander, lay. no one claps for an egg. and yet, if you wait, there is a basket.</p>
 <p>we love the story of the basket. we skip the scratching.</p>
 <p>nearly everyone who tells me they want success wants the basket. very few want the scratching, which is the real work: small, repeated, unseen, a little boring. but the basket is only the scratching, added up.</p>
 <p>ask yourself honestly: if no one ever saw it, would i still do the work? would i do it for ten years, in secret, with no applause? if the answer is no, then you don't want the success. you want the applause. and applause is a different thing, much cheaper to get and much easier to lose.</p>
-<h3>what humayyah knows</h3>
+<h2 class="sh">what humayyah knows</h2>
 <p>my cat does not ask anyone how she's doing. she doesn't compare herself to the neighbour's cat. when she wants something she can sit for an hour without moving, completely still, completely awake.</p>
 <p>this is what patience really is. it is not sleeping. it is tension held in stillness. and notice that she doesn't chase everything. she picks one thing and waits for it. most of us chase ten mice and catch none, then say the world is unfair.</p>
 <p>wanting without noise is the highest form of wanting. the loud kind, the kind that announces itself and posts about it, burns out its heat on talk.</p>
-<h3>the price</h3>
+<h2 class="sh">the price</h2>
 <p>everything has a price. nothing worth having is free, and anything that looks free is just being paid for somewhere you can't see yet.</p>
 <p>so don't ask only &quot;what do i want?&quot; ask &quot;what am i willing to pay?&quot; you will have to pay with sleep, with comfort, with being misunderstood, with watching other people move faster for a while, with saying no to pleasant things. if you look at that bill and still say yes, then you want it. if you flinch, that's not a failure. it's information. it's cheaper to find it out now than at forty.</p>
-<h3>and the half that isn't yours</h3>
+<h2 class="sh">and the half that isn't yours</h2>
 <p>there is one more thing, and it keeps you sane.</p>
 <p>the stoics said that some things are up to us and some are not. our deen says it with more tenderness. a man once asked the prophet ﷺ whether he should tie his camel and trust in Allah, or leave it untied and trust. he said: tie it, and trust. it's reported in the tirmidhi.</p>
 <p>do your part fully. tie the camel properly. work, plan, practise, be honest, be patient. then let go of the result, because the result was never in your hands. a man who clings to the result lives in fear. a man who does his work and leaves the rest to his lord can sleep.</p>
-<h3>questions to carry</h3>
+<h2 class="sh">questions to carry</h2>
 <p>if you're going to keep one thing from this letter, keep these:</p>
 <ul><li>what exactly is my harbour, in one plain sentence?</li><li>am i hungry like the rabbit, or working like the chicken?</li><li>would i still do this if no one ever knew?</li><li>what am i willing to pay, and have i looked at the bill?</li><li>have i tied my camel, or am i only hoping?</li></ul>
 <p>be well, my friend. want slowly. and want truly.</p>
@@ -103,14 +102,26 @@
   (function () {
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function soundOn() { try { return localStorage.getItem('booksound') === 'on'; } catch (e) { return false; } }
+    var sfx;
+    function makeWav() {
+      var sr = 22050, n = Math.floor(sr * 0.34), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+      function w(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      var a = 0, b = 0;
+      for (var i = 0; i < n; i++) {
+        var t = i / n, env = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 2), r = Math.random() * 2 - 1;
+        a += 0.35 * (r - a); b += 0.05 * (a - b);
+        v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, (a - b) * env * 0.9)) * 32767, true);
+      }
+      return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    }
     window.bookPaper = function () {
       if (!soundOn()) return;
       try {
-        var AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), n = Math.floor(ac.sampleRate * 0.32), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
-        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
-        var src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-        src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 0.7; g.gain.value = 0.07;
-        src.connect(f); f.connect(g); g.connect(ac.destination); src.start(); setTimeout(function () { ac.close(); }, 600);
+        if (!sfx) { sfx = new Audio(makeWav()); sfx.preload = 'auto'; }
+        sfx.currentTime = 0;
+        var pr = sfx.play(); if (pr && pr.catch) pr.catch(function () {});
       } catch (e) {}
     };
     var main = document.getElementById('main');
