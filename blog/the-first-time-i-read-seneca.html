@@ -157,7 +157,7 @@
     function onScroll() {
       var f = frac(); bar.style.width = (f * 100) + '%';
       clearTimeout(timer);
-      timer = setTimeout(function () { if (f > 0.97) set(slug, null); else if (f > 0.03) set(slug, f.toFixed(3)); }, 400);
+      timer = setTimeout(function () { if (f > 0.97) set(slug, null); else if (f > 0.03) { set(slug, f.toFixed(3)); try { localStorage.setItem('bmlast', slug); } catch (e) {} } }, 400);
     }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     var f0 = get(slug);
@@ -169,6 +169,133 @@
       var smooth = calm ? 'auto' : 'smooth';
       r.querySelector('.rs-go').addEventListener('click', function () { var g = geo(); window.scrollTo({ top: g.top + f0 * g.len, behavior: smooth }); r.remove(); });
       r.querySelector('.rs-no').addEventListener('click', function () { set(slug, null); r.remove(); });
+    }
+  })();
+  (function () {
+    var art = document.querySelector('article[data-slug]');
+    if (!art) return;
+    var body = art.querySelector('.post-body'), slug = art.getAttribute('data-slug'), h1 = art.querySelector('h1'), meta = art.querySelector('.meta');
+    if (!body) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var url = 'https://www.kaatibyusuf.com/blog/' + slug + '.html', title = h1 ? h1.textContent : '';
+    function tail() { return '\n— ' + title + ', kaatib yusuf\n' + url; }
+    function copy(txt, done) {
+      function fb() {
+        var t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+        document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb); else fb();
+    }
+    function verseText(bq) {
+      var ar = bq.querySelector('.ar'), p = bq.querySelector('p'), r = bq.querySelector('.vref');
+      return (ar ? ar.textContent + '\n' : '') + (p ? p.textContent.trim() : '') + (r ? '\n' + r.textContent : '') + '\n' + url;
+    }
+    var vs = body.querySelectorAll('blockquote.verse');
+    for (var i = 0; i < vs.length; i++) {
+      (function (bq) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'vcopy'; b.textContent = 'copy verse';
+        b.addEventListener('click', function () { copy(verseText(bq), function () { b.textContent = 'copied'; setTimeout(function () { b.textContent = 'copy verse'; }, 1400); }); });
+        bq.appendChild(b);
+      })(vs[i]);
+    }
+    var qb = document.createElement('button'); qb.type = 'button'; qb.className = 'qcopy'; qb.textContent = 'copy quote'; qb.hidden = true; document.body.appendChild(qb);
+    var qt, coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    function current() {
+      var s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
+      var r = s.getRangeAt(0); if (!body.contains(r.commonAncestorContainer)) return null;
+      var t = s.toString().replace(/\s+/g, ' ').trim(); if (t.length < 12) return null;
+      var n = r.commonAncestorContainer; n = n.nodeType === 1 ? n : n.parentNode;
+      var bq = n.closest ? n.closest('blockquote.verse') : null;
+      return { r: r, text: bq ? verseText(bq) : '\u201c' + t + '\u201d' + tail() };
+    }
+    document.addEventListener('selectionchange', function () {
+      clearTimeout(qt);
+      qt = setTimeout(function () {
+        var c = current();
+        if (!c) { qb.hidden = true; return; }
+        var rc = c.r.getBoundingClientRect();
+        qb.hidden = false; qb.textContent = 'copy quote'; qb._text = c.text;
+        qb.style.top = (window.scrollY + rc.bottom + (coarse ? 34 : 8)) + 'px';
+        qb.style.left = (window.scrollX + Math.max(8, Math.min(rc.left, window.innerWidth - 120))) + 'px';
+      }, 180);
+    });
+    qb.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    qb.addEventListener('click', function () { copy(qb._text || '', function () { qb.textContent = 'copied'; setTimeout(function () { qb.hidden = true; }, 1000); }); });
+
+    var nav = art.querySelector('.post-nav');
+    if (nav) {
+      document.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+        var a = e.key === 'ArrowLeft' ? nav.querySelector('a:not(.r)') : e.key === 'ArrowRight' ? nav.querySelector('a.r') : null;
+        if (a) a.click();
+      });
+      var sx, sy, st;
+      art.addEventListener('touchstart', function (e) {
+        var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+        if (e.touches.length > 1 || (e.target.closest && e.target.closest('pre, table, input, textarea, .qcopy, .vcopy'))) st = 0;
+      }, { passive: true });
+      art.addEventListener('touchend', function (e) {
+        if (!st || Date.now() - st > 600) return;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) < 110 || Math.abs(dy) > 45 || Math.abs(dx) < Math.abs(dy) * 3) return;
+        var s = window.getSelection(); if (s && !s.isCollapsed) return;
+        var a = dx > 0 ? nav.querySelector('a:not(.r)') : nav.querySelector('a.r');
+        if (a) a.click();
+      }, { passive: true });
+    }
+
+    var ss = window.speechSynthesis;
+    if (ss && window.SpeechSynthesisUtterance && meta) {
+      var bar = document.createElement('p'); bar.className = 'listen';
+      bar.innerHTML = '<button type="button" class="ls-go">listen</button><button type="button" class="ls-pa" hidden>pause</button><button type="button" class="ls-st" hidden>stop</button>';
+      var after = art.querySelector('.resume') || meta; after.parentNode.insertBefore(bar, after.nextSibling);
+      var go = bar.querySelector('.ls-go'), pa = bar.querySelector('.ls-pa'), sp = bar.querySelector('.ls-st'), token = 0, cur = null;
+      function chunks(text) {
+        var parts = text.match(/[^.!?;:]+[.!?;:]+[\"')\]]*\s*|[^.!?;:]+$/g) || [text], out = [], buf = '';
+        for (var i = 0; i < parts.length; i++) {
+          if ((buf + parts[i]).length > 200 && buf) { out.push(buf); buf = ''; }
+          buf += parts[i];
+        }
+        if (buf.trim()) out.push(buf);
+        return out;
+      }
+      function items() {
+        var list = [], els = body.querySelectorAll('p, h2, h3, li');
+        if (title) list.push({ el: null, text: title + '.' });
+        for (var i = 0; i < els.length; i++) {
+          var e = els[i];
+          if (e.closest('.sources, .toc, .listen, .resume') || e.querySelector('p') || e.classList.contains('vref')) continue;
+          var t = e.textContent.replace(/\s+/g, ' ').trim(); if (t) list.push({ el: e, text: t });
+        }
+        return list;
+      }
+      function ui(on) { bar.classList.toggle('on', on); go.hidden = on; pa.hidden = !on; sp.hidden = !on; pa.textContent = 'pause'; }
+      function clear() { if (cur) { cur.classList.remove('speaking'); cur = null; } }
+      function halt() { token++; try { ss.cancel(); } catch (e) {} clear(); ui(false); }
+      go.addEventListener('click', function () {
+        var list = items(), my = ++token, n = 0, k = 0, cs = [];
+        try { ss.cancel(); } catch (e) {}
+        ui(true);
+        function next() {
+          if (my !== token) return;
+          if (k >= cs.length) {
+            n++;
+            if (n >= list.length) { halt(); return; }
+            clear(); var it = list[n]; cs = chunks(it.text); k = 0;
+            if (it.el) { cur = it.el; cur.classList.add('speaking'); var r = cur.getBoundingClientRect(); if (r.top < 60 || r.bottom > window.innerHeight - 60) cur.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }
+          }
+          var u = new SpeechSynthesisUtterance(cs[k++]); u.lang = document.documentElement.lang || 'en'; u.rate = 0.95;
+          u.onend = next; u.onerror = function () { if (my === token) halt(); };
+          ss.speak(u);
+        }
+        cs = chunks(list[0].text); k = 0; n = 0; next();
+      });
+      pa.addEventListener('click', function () {
+        if (ss.paused) { ss.resume(); pa.textContent = 'pause'; } else { ss.pause(); pa.textContent = 'resume'; }
+      });
+      sp.addEventListener('click', halt);
+      window.addEventListener('pagehide', function () { try { ss.cancel(); } catch (e) {} });
     }
   })();
   </script>

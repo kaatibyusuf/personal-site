@@ -384,3 +384,17 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 .post-body h2.sh { font-size: 18px; }
 .post-body h3.sh { font-size: 16px; }
 .book-inner:focus { outline: none; }
+
+/* copy a quote, listen */
+.vcopy { display: block; margin-top: 8px; font: inherit; font-size: 12.5px; background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.vcopy:hover { color: var(--ink); }
+.qcopy { position: absolute; z-index: 60; font: inherit; font-size: 13px; padding: 7px 14px; background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; cursor: pointer; }
+.qcopy[hidden] { display: none; }
+.listen { margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; }
+.listen button { font: inherit; background: none; border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.listen button[hidden] { display: none; }
+.listen .ls-st { color: var(--muted); }
+.speaking { background: rgba(196, 85, 63, .12); transition: background .3s; }
+.listen button:focus-visible, .vcopy:focus-visible, .qcopy:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media print { .listen, .vcopy, .qcopy { display: none !important; } }
+.listen.on { position: sticky; top: 0; z-index: 40; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); }

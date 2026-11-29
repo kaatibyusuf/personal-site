@@ -80,3 +80,19 @@
     finish();
   })();
 })();
+
+/* continue reading, from the blog's saved position */
+(function () {
+  var l = document.querySelector('.latest'), ix = document.getElementById('postIdx');
+  if (!l || !ix) return;
+  try {
+    var last = localStorage.getItem('bmlast'), f = parseFloat(localStorage.getItem('bm:' + last)), idx = JSON.parse(ix.getAttribute('data-p'));
+    if (!last || !idx[last] || !(f > 0.05 && f < 0.97)) return;
+    var p = document.createElement('p'), a = document.createElement('a'), m = document.createElement('span');
+    p.className = 'latest';
+    a.href = 'blog/' + last + '.html'; a.textContent = idx[last];
+    m.className = 'muted'; m.textContent = ' · ' + Math.round(f * 100) + '% read';
+    p.appendChild(document.createTextNode('Continue reading: ')); p.appendChild(a); p.appendChild(m);
+    l.parentNode.insertBefore(p, l);
+  } catch (e) {}
+})();
