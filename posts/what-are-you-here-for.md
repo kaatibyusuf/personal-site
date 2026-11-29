@@ -23,11 +23,17 @@ right living still needs a standard. right according to what? reason alone gives
 
 ## what the creator said
 
-Allah says in sūratul-dhāriyāt: "I did not create the jinn and mankind except to worship Me" (51:56).
+Allah says in sūratul-dhāriyāt:
+
+> "I did not create the jinn and mankind except to worship Me." (51:56)
 
 the grammar of the verse closes a door. it does not say that worship is one of the reasons we were made. it says nothing else is the reason. whatever else your life contains, this is what it is for.
 
-elsewhere in the qur'an the same fact comes as a rebuke to a mind that drifts: "did you think that We created you without purpose, and that you would not be brought back to Us?" (23:115). aimlessness is not presented as a misfortune. it is a wrong way of thinking.
+elsewhere in the qur'an the same fact comes as a rebuke to a mind that drifts:
+
+> "Did you think that We created you without purpose, and that you would not be brought back to Us?" (23:115)
+
+aimlessness is not presented as a misfortune. it is a wrong way of thinking.
 
 ## what worship means
 
@@ -39,15 +45,25 @@ first, it reaches the heart. love, fear, hope, trust, gratitude and patience are
 
 second, it reaches the hands. the honest sale, the debt repaid on time, the neighbour fed and the orphan's school fees paid are all worship when done for Allah's sake.
 
-third, it reaches the whole of a day. Allah commands the prophet ﷺ to say: "indeed my prayer, my sacrifice, my living and my dying are for Allah, Lord of the worlds" (6:162). the verse puts living and dying beside prayer, which means no part of life sits outside it.
+third, it reaches the whole of a day. Allah commands the prophet ﷺ to say:
+
+> "Indeed my prayer, my sacrifice, my living and my dying are for Allah, Lord of the worlds." (6:162)
+
+the verse puts living and dying beside prayer, which means no part of life sits outside it.
 
 the purpose of living, then, is not a task added to your schedule. it is the name for the direction in which everything on your schedule faces.
 
 ## the trust
 
-the qur'an gives a second description of what we are. Allah told the angels, "I will make upon the earth a successive authority" (2:30). in another place He says He made you successors on the earth and raised some above others in rank, "that He may try you through what He has given you" (6:165).
+the qur'an gives a second description of what we are. Allah told the angels:
 
-taken together, these verses describe our position. we are not owners. we hold the earth, our talents, our wealth and our years in trust, and a trust is something that gets accounted for. sūratul-mulk gives the reason death and life were created: "that He may test you, which of you is best in deed" (67:2).
+> "I will make upon the earth a successive authority." (2:30)
+
+in another place He says He made you successors on the earth and raised some above others in rank, "that He may try you through what He has given you" (6:165).
+
+taken together, these verses describe our position. we are not owners. we hold the earth, our talents, our wealth and our years in trust, and a trust is something that gets accounted for. sūratul-mulk gives the reason death and life were created:
+
+> "That He may test you, which of you is best in deed." (67:2)
 
 notice the word. it is not "most in deed." the test measures how well you acted, not how many hours you were handed.
 

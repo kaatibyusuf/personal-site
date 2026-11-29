@@ -153,6 +153,13 @@
     }
     var art = document.querySelector('article[data-slug]');
     if (!art) return;
+    var bqs = art.querySelectorAll('.post-body blockquote');
+    for (var k = 0; k < bqs.length; k++) {
+      var ps = bqs[k].querySelectorAll('p'), lp = ps[ps.length - 1];
+      if (!lp) continue;
+      var m = lp.innerHTML.match(/\s*\((\d{1,3}:\d{1,3}(?:[-–]\d{1,3})?)\)\s*$/);
+      if (m) { lp.innerHTML = lp.innerHTML.slice(0, m.index); var ref = document.createElement('span'); ref.className = 'vref'; ref.textContent = m[1]; bqs[k].appendChild(ref); }
+    }
     var slug = art.getAttribute('data-slug'), body = art.querySelector('.post-body'), meta = art.querySelector('.meta');
     if (!body) return;
     var hs = body.querySelectorAll('h2, h3');

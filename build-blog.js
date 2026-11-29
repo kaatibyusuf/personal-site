@@ -136,6 +136,13 @@ const foot = rel => `
     }
     var art = document.querySelector('article[data-slug]');
     if (!art) return;
+    var bqs = art.querySelectorAll('.post-body blockquote');
+    for (var k = 0; k < bqs.length; k++) {
+      var ps = bqs[k].querySelectorAll('p'), lp = ps[ps.length - 1];
+      if (!lp) continue;
+      var m = lp.innerHTML.match(/\\s*\\((\\d{1,3}:\\d{1,3}(?:[-–]\\d{1,3})?)\\)\\s*$/);
+      if (m) { lp.innerHTML = lp.innerHTML.slice(0, m.index); var ref = document.createElement('span'); ref.className = 'vref'; ref.textContent = m[1]; bqs[k].appendChild(ref); }
+    }
     var slug = art.getAttribute('data-slug'), body = art.querySelector('.post-body'), meta = art.querySelector('.meta');
     if (!body) return;
     var hs = body.querySelectorAll('h2, h3');
@@ -178,12 +185,14 @@ const foot = rel => `
 </html>
 `;
 
+let TOPICS = {};
+try { TOPICS = JSON.parse(fs.readFileSync(path.join(__dirname, 'topics.json'), 'utf8')); } catch (e) {}
 fs.mkdirSync(POSTS, { recursive: true });
 const posts = fs.readdirSync(POSTS).filter(f => f.endsWith('.md')).map(f => parse(f)).filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 
 const list = posts.length ? '<ul class="rows">' + posts.map((p, i) => `
-          <li${i === 0 && (Date.now() - new Date(p.date + 'T00:00:00Z')) < 14 * 864e5 ? ' class="fresh"' : ''} data-slug="${p.slug}"><a class="row" href="${p.slug}.html"><span class="row-title">${esc(p.title)}</span>${p.summary ? '<span class="row-desc">' + esc(p.summary) + '</span>' : ''}<span class="row-tags">${fmt(p.date)} · ${p.mins} min read</span></a></li>`).join('') + '\n        </ul>' : '<p class="prose">No posts yet. Check back soon.</p>';
+          <li${i === 0 && (Date.now() - new Date(p.date + 'T00:00:00Z')) < 14 * 864e5 ? ' class="fresh"' : ''} data-slug="${p.slug}" data-topic="${esc(TOPICS[p.slug] || '')}"><a class="row" href="${p.slug}.html"><span class="row-title">${esc(p.title)}</span>${p.summary ? '<span class="row-desc">' + esc(p.summary) + '</span>' : ''}<span class="row-tags">${fmt(p.date)} · ${p.mins} min read${TOPICS[p.slug] ? ' · ' + esc(TOPICS[p.slug]) : ''}</span></a></li>`).join('') + '\n        </ul>' : '<p class="prose">No posts yet. Check back soon.</p>';
 fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 'Notes on building software, learning and faith by Abdulsamad Yusuf (Kaatib Yusuf).', '../', '\n  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">') + `
   <main id="main">
     <section class="block blog-top">
@@ -206,6 +215,11 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
             <h1 class="page-h">~/blog</h1>
             <p class="prose">Notes on building software, learning and faith.</p>
             ${subBox}
+            <div class="finder">
+              <input class="srch" id="srch" type="search" placeholder="find a post" aria-label="Find a post" autocomplete="off">
+              <div class="chips" id="chips" role="group" aria-label="Topics"><button type="button" class="chip on" data-t="">all</button>${[...new Set(posts.map(p => TOPICS[p.slug]).filter(Boolean))].sort().map(t => `<button type="button" class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+              <p class="nomatch" id="nomatch" hidden>nothing matches that</p>
+            </div>
             ${list}
           </div>
         </div>
@@ -221,6 +235,23 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
     sn.addEventListener('click', function () {
       var on = false; try { on = localStorage.getItem('booksound') === 'on'; localStorage.setItem('booksound', on ? 'off' : 'on'); } catch (e) {}
       sync(); if (!on && window.bookPaper) window.bookPaper();
+    });
+    var q = document.getElementById('srch'), chips = document.getElementById('chips'), nm = document.getElementById('nomatch'), topic = '';
+    function filt() {
+      var v = q.value.toLowerCase().trim(), lis = document.querySelectorAll('.rows li'), n = 0;
+      for (var i = 0; i < lis.length; i++) {
+        var ok = (!topic || lis[i].getAttribute('data-topic') === topic) && (!v || lis[i].textContent.toLowerCase().indexOf(v) > -1);
+        lis[i].style.display = ok ? '' : 'none'; if (ok) n++;
+      }
+      nm.hidden = n > 0;
+    }
+    q.addEventListener('input', filt);
+    chips.addEventListener('click', function (e) {
+      var t = e.target.getAttribute && e.target.getAttribute('data-t');
+      if (t === null || t === undefined) return;
+      topic = t; var bs = chips.querySelectorAll('.chip');
+      for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === e.target);
+      filt();
     });
     c.addEventListener('click', function () {
       if (window.bookPaper) window.bookPaper();

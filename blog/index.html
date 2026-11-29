@@ -65,14 +65,19 @@
           <p class="sub-d">one email when i publish something new. no spam, and you can unsubscribe anytime.</p>
           <a class="pill" href="https://kaatibyuusuf.substack.com/" target="_blank" rel="noopener">Subscribe by email</a>
         </aside>
+            <div class="finder">
+              <input class="srch" id="srch" type="search" placeholder="find a post" aria-label="Find a post" autocomplete="off">
+              <div class="chips" id="chips" role="group" aria-label="Topics"><button type="button" class="chip on" data-t="">all</button><button type="button" class="chip" data-t="faith">faith</button><button type="button" class="chip" data-t="learning">learning</button></div>
+              <p class="nomatch" id="nomatch" hidden>nothing matches that</p>
+            </div>
             <ul class="rows">
-          <li class="fresh" data-slug="what-are-you-here-for"><a class="row" href="what-are-you-here-for.html"><span class="row-title">what are you here for?</span><span class="row-desc">time is the only thing we truly hold, and the qur'an says why we were given it. a long look at the purpose of living.</span><span class="row-tags">29 November 2026 · 6 min read</span></a></li>
-          <li data-slug="training-your-brain-to-do-hard-things"><a class="row" href="training-your-brain-to-do-hard-things.html"><span class="row-title">training your brain to do hard things</span><span class="row-desc">what the life of bilal ibn rabah and the research on persistence teach about doing hard things.</span><span class="row-tags">28 November 2026 · 8 min read</span></a></li>
-          <li data-slug="i-think-charles-darwin-lied"><a class="row" href="i-think-charles-darwin-lied.html"><span class="row-title">i think charles darwin lied</span><span class="row-desc">a critique of the law of natural selection, from darwin's own words, and what a muslim should make of it.</span><span class="row-tags">27 November 2026 · 10 min read</span></a></li>
-          <li data-slug="do-you-really-want-it"><a class="row" href="do-you-really-want-it.html"><span class="row-title">do you really want it?</span><span class="row-desc">a letter on the difference between wishing for success and wanting it, with lessons from my rabbits, chickens and a cat.</span><span class="row-tags">26 November 2026 · 5 min read</span></a></li>
-          <li data-slug="why-i-am-starting-this-blog"><a class="row" href="why-i-am-starting-this-blog.html"><span class="row-title">Why I'm starting this blog</span><span class="row-desc">A short note on what I plan to write here, and how this site's blog works.</span><span class="row-tags">26 November 2026 · 1 min read</span></a></li>
-          <li data-slug="abdullah-ibn-umar-taught-me-discipline"><a class="row" href="abdullah-ibn-umar-taught-me-discipline.html"><span class="row-title">abdullah ibn umar taught me discipline</span><span class="row-desc">lessons from the life of abdullah ibn umar on how to build a steady, disciplined life.</span><span class="row-tags">25 November 2026 · 12 min read</span></a></li>
-          <li data-slug="the-first-time-i-read-seneca"><a class="row" href="the-first-time-i-read-seneca.html"><span class="row-title">the first time i read seneca</span><span class="row-desc">a small book asked me a question i couldn't answer, and left me with hope instead of guilt.</span><span class="row-tags">24 November 2026 · 2 min read</span></a></li>
+          <li class="fresh" data-slug="what-are-you-here-for" data-topic="faith"><a class="row" href="what-are-you-here-for.html"><span class="row-title">what are you here for?</span><span class="row-desc">time is the only thing we truly hold, and the qur'an says why we were given it. a long look at the purpose of living.</span><span class="row-tags">29 November 2026 · 6 min read · faith</span></a></li>
+          <li data-slug="training-your-brain-to-do-hard-things" data-topic="learning"><a class="row" href="training-your-brain-to-do-hard-things.html"><span class="row-title">training your brain to do hard things</span><span class="row-desc">what the life of bilal ibn rabah and the research on persistence teach about doing hard things.</span><span class="row-tags">28 November 2026 · 8 min read · learning</span></a></li>
+          <li data-slug="i-think-charles-darwin-lied" data-topic="faith"><a class="row" href="i-think-charles-darwin-lied.html"><span class="row-title">i think charles darwin lied</span><span class="row-desc">a critique of the law of natural selection, from darwin's own words, and what a muslim should make of it.</span><span class="row-tags">27 November 2026 · 10 min read · faith</span></a></li>
+          <li data-slug="do-you-really-want-it" data-topic="learning"><a class="row" href="do-you-really-want-it.html"><span class="row-title">do you really want it?</span><span class="row-desc">a letter on the difference between wishing for success and wanting it, with lessons from my rabbits, chickens and a cat.</span><span class="row-tags">26 November 2026 · 5 min read · learning</span></a></li>
+          <li data-slug="why-i-am-starting-this-blog" data-topic=""><a class="row" href="why-i-am-starting-this-blog.html"><span class="row-title">Why I'm starting this blog</span><span class="row-desc">A short note on what I plan to write here, and how this site's blog works.</span><span class="row-tags">26 November 2026 · 1 min read</span></a></li>
+          <li data-slug="abdullah-ibn-umar-taught-me-discipline" data-topic="faith"><a class="row" href="abdullah-ibn-umar-taught-me-discipline.html"><span class="row-title">abdullah ibn umar taught me discipline</span><span class="row-desc">lessons from the life of abdullah ibn umar on how to build a steady, disciplined life.</span><span class="row-tags">25 November 2026 · 12 min read · faith</span></a></li>
+          <li data-slug="the-first-time-i-read-seneca" data-topic="learning"><a class="row" href="the-first-time-i-read-seneca.html"><span class="row-title">the first time i read seneca</span><span class="row-desc">a small book asked me a question i couldn't answer, and left me with hope instead of guilt.</span><span class="row-tags">24 November 2026 · 2 min read · learning</span></a></li>
         </ul>
           </div>
         </div>
@@ -88,6 +93,23 @@
     sn.addEventListener('click', function () {
       var on = false; try { on = localStorage.getItem('booksound') === 'on'; localStorage.setItem('booksound', on ? 'off' : 'on'); } catch (e) {}
       sync(); if (!on && window.bookPaper) window.bookPaper();
+    });
+    var q = document.getElementById('srch'), chips = document.getElementById('chips'), nm = document.getElementById('nomatch'), topic = '';
+    function filt() {
+      var v = q.value.toLowerCase().trim(), lis = document.querySelectorAll('.rows li'), n = 0;
+      for (var i = 0; i < lis.length; i++) {
+        var ok = (!topic || lis[i].getAttribute('data-topic') === topic) && (!v || lis[i].textContent.toLowerCase().indexOf(v) > -1);
+        lis[i].style.display = ok ? '' : 'none'; if (ok) n++;
+      }
+      nm.hidden = n > 0;
+    }
+    q.addEventListener('input', filt);
+    chips.addEventListener('click', function (e) {
+      var t = e.target.getAttribute && e.target.getAttribute('data-t');
+      if (t === null || t === undefined) return;
+      topic = t; var bs = chips.querySelectorAll('.chip');
+      for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === e.target);
+      filt();
     });
     c.addEventListener('click', function () {
       if (window.bookPaper) window.bookPaper();
@@ -142,6 +164,13 @@
     }
     var art = document.querySelector('article[data-slug]');
     if (!art) return;
+    var bqs = art.querySelectorAll('.post-body blockquote');
+    for (var k = 0; k < bqs.length; k++) {
+      var ps = bqs[k].querySelectorAll('p'), lp = ps[ps.length - 1];
+      if (!lp) continue;
+      var m = lp.innerHTML.match(/\s*\((\d{1,3}:\d{1,3}(?:[-–]\d{1,3})?)\)\s*$/);
+      if (m) { lp.innerHTML = lp.innerHTML.slice(0, m.index); var ref = document.createElement('span'); ref.className = 'vref'; ref.textContent = m[1]; bqs[k].appendChild(ref); }
+    }
     var slug = art.getAttribute('data-slug'), body = art.querySelector('.post-body'), meta = art.querySelector('.meta');
     if (!body) return;
     var hs = body.querySelectorAll('h2, h3');
