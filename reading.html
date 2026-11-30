@@ -38,11 +38,20 @@
 
     <main id="main">
     <article class="block blog-top">
-      <div class="wrap shelf">
+      <div class="wrap post bp">
+       <div class="paper">
+        <span class="bi-rib" aria-hidden="true"></span>
         <p class="crumb"><a href="index.html#reading">~/reading</a></p>
-        <h1 class="page-h">reading list</h1>
+        <h1 class="post-h">reading list</h1>
+        <p class="meta" id="count">47 books in 8 subjects</p>
         <p class="prose">Books I read, am reading, or have lined up. They are grouped by subject.</p>
-        <h2 class="shelf-h">Faith and history</h2>
+        <div class="finder" role="search">
+          <input class="srch" id="srch" type="search" placeholder="find a book or author" aria-label="Find a book or author" autocomplete="off">
+          <div class="chips" id="chips" role="group" aria-label="Subjects"><button type="button" class="chip on" aria-pressed="true" data-t="">all</button><button type="button" class="chip" aria-pressed="false" data-t="Faith and history">Faith and history</button><button type="button" class="chip" aria-pressed="false" data-t="Philosophy">Philosophy</button><button type="button" class="chip" aria-pressed="false" data-t="Science and mathematics">Science and mathematics</button><button type="button" class="chip" aria-pressed="false" data-t="Software and computing">Software and computing</button><button type="button" class="chip" aria-pressed="false" data-t="Work, systems and leadership">Work, systems and leadership</button><button type="button" class="chip" aria-pressed="false" data-t="Mind and behaviour">Mind and behaviour</button><button type="button" class="chip" aria-pressed="false" data-t="Marriage and parenting">Marriage and parenting</button><button type="button" class="chip" aria-pressed="false" data-t="Writing and argument">Writing and argument</button></div>
+          <p class="nomatch" id="nomatch" role="status" hidden>nothing matches that</p>
+        </div>
+        <div class="shelf">
+<section class="subj" data-s="Faith and history"><h2 class="shelf-h">Faith and history</h2>
         <ul class="books">
           <li><span class="bk-t">The Productive Muslim</span><span class="bk-a">Muhammad Faris</span></li>
           <li><span class="bk-t">The Four Imams</span><span class="bk-a">Muhammad Abu Zahra</span></li>
@@ -52,8 +61,8 @@
           <li><span class="bk-t">The Muqaddimah</span><span class="bk-a">Ibn Khaldun</span><span class="bk-n">A fourteenth-century introduction to the study of history. Ibn Khaldun builds a method for understanding societies, including his idea of group solidarity and the rise and fall of dynasties.</span></li>
           <li><span class="bk-t">The Lessons of History</span><span class="bk-a">Will Durant and Ariel Durant</span></li>
           <li><span class="bk-t">The Silk Roads</span><span class="bk-a">Peter Frankopan</span></li>
-        </ul>
-        <h2 class="shelf-h">Philosophy</h2>
+        </ul></section>
+        <section class="subj" data-s="Philosophy"><h2 class="shelf-h">Philosophy</h2>
         <ul class="books">
           <li><span class="bk-t">Meditations</span><span class="bk-a">Marcus Aurelius</span><span class="bk-n">Private notes Marcus Aurelius wrote to himself while ruling an empire. A working record of Stoic practice, not a treatise.</span></li>
           <li><span class="bk-t">Letters from a Stoic</span><span class="bk-a">Seneca</span></li>
@@ -63,17 +72,17 @@
           <li><span class="bk-t">The Consolation of Philosophy</span><span class="bk-a">Boethius</span></li>
           <li><span class="bk-t">The Problems of Philosophy</span><span class="bk-a">Bertrand Russell</span></li>
           <li><span class="bk-t">Man's Search for Meaning</span><span class="bk-a">Viktor E. Frankl</span></li>
-        </ul>
-        <h2 class="shelf-h">Science and mathematics</h2>
+        </ul></section>
+        <section class="subj" data-s="Science and mathematics"><h2 class="shelf-h">Science and mathematics</h2>
         <ul class="books">
           <li><span class="bk-t">A Brief History of Time</span><span class="bk-a">Stephen Hawking</span></li>
           <li><span class="bk-t">The Structure of Scientific Revolutions</span><span class="bk-a">Thomas S. Kuhn</span></li>
           <li><span class="bk-t">Surely You're Joking, Mr. Feynman!</span><span class="bk-a">Richard P. Feynman</span></li>
           <li><span class="bk-t">Cosmos</span><span class="bk-a">Carl Sagan</span></li>
-          <li><span class="bk-t">On the Origin of Species</span><span class="bk-a">Charles Darwin</span></li>
+          <li><span class="bk-t">On the Origin of Species</span><span class="bk-a">Charles Darwin</span><span class="bk-n">I wrote about it in <a href="blog/i-think-charles-darwin-lied.html">i think charles darwin lied</a>.</span></li>
           <li><span class="bk-t">How to Solve It</span><span class="bk-a">George Pólya</span></li>
-        </ul>
-        <h2 class="shelf-h">Software and computing</h2>
+        </ul></section>
+        <section class="subj" data-s="Software and computing"><h2 class="shelf-h">Software and computing</h2>
         <ul class="books">
           <li><span class="bk-t">The Pragmatic Programmer</span><span class="bk-a">David Thomas and Andrew Hunt</span></li>
           <li><span class="bk-t">Designing Data-Intensive Applications</span><span class="bk-a">Martin Kleppmann</span></li>
@@ -81,8 +90,8 @@
           <li><span class="bk-t">Code</span><span class="bk-a">Charles Petzold</span></li>
           <li><span class="bk-t">The Mythical Man-Month</span><span class="bk-a">Frederick P. Brooks Jr.</span></li>
           <li><span class="bk-t">Security Engineering</span><span class="bk-a">Ross Anderson</span></li>
-        </ul>
-        <h2 class="shelf-h">Work, systems and leadership</h2>
+        </ul></section>
+        <section class="subj" data-s="Work, systems and leadership"><h2 class="shelf-h">Work, systems and leadership</h2>
         <ul class="books">
           <li><span class="bk-t">Thinking in Systems</span><span class="bk-a">Donella H. Meadows</span><span class="bk-n">A primer on stocks, flows and feedback loops. Meadows shows why systems behave as they do and where a small change can have a large effect.</span></li>
           <li><span class="bk-t">The Fifth Discipline</span><span class="bk-a">Peter M. Senge</span></li>
@@ -94,30 +103,56 @@
           <li><span class="bk-t">Good Strategy, Bad Strategy</span><span class="bk-a">Richard Rumelt</span></li>
           <li><span class="bk-t">Zero to One</span><span class="bk-a">Peter Thiel and Blake Masters</span></li>
           <li><span class="bk-t">Deep Work</span><span class="bk-a">Cal Newport</span></li>
-        </ul>
-        <h2 class="shelf-h">Mind and behaviour</h2>
+        </ul></section>
+        <section class="subj" data-s="Mind and behaviour"><h2 class="shelf-h">Mind and behaviour</h2>
         <ul class="books">
           <li><span class="bk-t">Influence</span><span class="bk-a">Robert B. Cialdini</span></li>
           <li><span class="bk-t">Thinking, Fast and Slow</span><span class="bk-a">Daniel Kahneman</span></li>
           <li><span class="bk-t">The Righteous Mind</span><span class="bk-a">Jonathan Haidt</span></li>
-        </ul>
-        <h2 class="shelf-h">Marriage and parenting</h2>
+        </ul></section>
+        <section class="subj" data-s="Marriage and parenting"><h2 class="shelf-h">Marriage and parenting</h2>
         <ul class="books">
           <li><span class="bk-t">The Seven Principles for Making Marriage Work</span><span class="bk-a">John Gottman</span></li>
           <li><span class="bk-t">The Whole-Brain Child</span><span class="bk-a">Daniel J. Siegel and Tina Payne Bryson</span></li>
           <li><span class="bk-t">Parenting with Love and Logic</span><span class="bk-a">Foster Cline and Jim Fay</span></li>
-        </ul>
-        <h2 class="shelf-h">Writing and argument</h2>
+        </ul></section>
+        <section class="subj" data-s="Writing and argument"><h2 class="shelf-h">Writing and argument</h2>
         <ul class="books">
           <li><span class="bk-t">On Writing Well</span><span class="bk-a">William Zinsser</span></li>
           <li><span class="bk-t">The Sense of Style</span><span class="bk-a">Steven Pinker</span></li>
           <li><span class="bk-t">Thank You for Arguing</span><span class="bk-a">Jay Heinrichs</span></li>
-        </ul>
+        </ul></section>
+        </div>
+       </div>
       </div>
     </article>
   </main>
 
   <footer class="foot"><div class="wrap">© 2026 Abdulsamad Yusuf</div></footer>
   <script src="script.js"></script>
+  <script>
+  (function () {
+    var q = document.getElementById('srch'), chips = document.querySelectorAll('.chip'), secs = document.querySelectorAll('.subj'), nm = document.getElementById('nomatch'), cnt = document.getElementById('count'), total = document.querySelectorAll('.subj li').length, topic = '';
+    function run() {
+      var t = q.value.trim().toLowerCase(), shown = 0;
+      for (var i = 0; i < secs.length; i++) {
+        var sec = secs[i], lis = sec.querySelectorAll('li'), any = 0, inTopic = !topic || sec.getAttribute('data-s') === topic;
+        for (var j = 0; j < lis.length; j++) {
+          var ok = inTopic && (!t || lis[j].textContent.toLowerCase().indexOf(t) > -1);
+          lis[j].hidden = !ok; if (ok) any++;
+        }
+        sec.hidden = !any; shown += any;
+      }
+      nm.hidden = shown > 0;
+      cnt.textContent = (shown === total ? total + ' books in ' + secs.length + ' subjects' : shown + ' of ' + total + ' books');
+    }
+    q.addEventListener('input', run);
+    for (var c = 0; c < chips.length; c++) chips[c].addEventListener('click', function () {
+      topic = this.getAttribute('data-t');
+      for (var k = 0; k < chips.length; k++) { var on = chips[k] === this; chips[k].classList.toggle('on', on); chips[k].setAttribute('aria-pressed', on ? 'true' : 'false'); }
+      run();
+    });
+  })();
+  </script>
 </body>
 </html>
