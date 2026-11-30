@@ -40,8 +40,17 @@ function parse(file, dir = POSTS) {
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (m) { body = raw.slice(m[0].length); m[1].split(/\r?\n/).forEach(l => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1].toLowerCase()] = k[2].trim().replace(/^["']|["']$/g, ''); }); }
   const slug = file.replace(/\.md$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const defs = {}, order = [];
+  body = body.replace(/^\[\^([\w-]+)\]:[ \t]*(.+)$/gm, (_, k, t) => { defs[k] = t.trim(); return ''; });
+  body = body.replace(/\[\^([\w-]+)\]/g, (m, k) => { if (!defs[k]) return m; if (order.indexOf(k) < 0) order.push(k); return '\u0001' + k + '\u0001'; });
   const words = body.split(/\s+/).filter(Boolean).length;
-  return { slug, title: meta.title || slug, date: meta.date || '1970-01-01', summary: meta.summary || '', draft: /^(true|yes)$/i.test(meta.draft || ''), html: markdown(body), mins: Math.max(1, Math.round(words / 200)) };
+  let html = markdown(body);
+  if (order.length) {
+    const seen = {};
+    html = html.replace(/\u0001([\w-]+)\u0001/g, (_, k) => { const n = order.indexOf(k) + 1, first = !seen[k]; seen[k] = 1; return '<sup class="fn"><a ' + (first ? 'id="fnref-' + n + '" ' : '') + 'href="#fn-' + n + '" aria-label="Source ' + n + '">' + n + '</a></sup>'; });
+    html += '\n<ol class="notes">' + order.map((k, i) => '<li id="fn-' + (i + 1) + '">' + inline(defs[k]) + ' <a class="fnback" href="#fnref-' + (i + 1) + '" aria-label="Back to the text">\u21a9</a></li>').join('') + '</ol>';
+  }
+  return { slug, title: meta.title || slug, date: meta.date || '1970-01-01', summary: meta.summary || '', draft: /^(true|yes)$/i.test(meta.draft || ''), html, mins: Math.max(1, Math.round(words / 200)) };
 }
 const fmt = d => { const x = new Date(d + 'T00:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
 
@@ -211,6 +220,11 @@ const foot = rel => `
       var ar = bq.querySelector('.ar'), p = bq.querySelector('p'), r = bq.querySelector('.vref');
       return (ar ? ar.textContent + '\\n' : '') + (p ? p.textContent.trim() : '') + (r ? '\\n' + r.textContent : '') + '\\n' + url;
     }
+    var frs = art.querySelectorAll('.fn a');
+    for (var u = 0; u < frs.length; u++) {
+      var li = document.querySelector(frs[u].getAttribute('href'));
+      if (li) { var c2 = li.cloneNode(true), bk = c2.querySelector('.fnback'); if (bk) bk.remove(); frs[u].title = c2.textContent.replace(/\\s+/g, ' ').trim(); }
+    }
     var vs = body.querySelectorAll('blockquote.verse');
     for (var i = 0; i < vs.length; i++) {
       (function (bq) {
@@ -224,7 +238,7 @@ const foot = rel => `
     function current() {
       var s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
       var r = s.getRangeAt(0); if (!body.contains(r.commonAncestorContainer)) return null;
-      var t = s.toString().replace(/\\s+/g, ' ').trim(); if (t.length < 12) return null;
+      var dv = document.createElement('div'); dv.appendChild(r.cloneContents()); var fns = dv.querySelectorAll('.fn'); for (var q = 0; q < fns.length; q++) fns[q].remove(); var t = dv.textContent.replace(/\\s+/g, ' ').trim(); if (t.length < 12) return null;
       var n = r.commonAncestorContainer; n = n.nodeType === 1 ? n : n.parentNode;
       var bq = n.closest ? n.closest('blockquote.verse') : null;
       return { r: r, text: bq ? verseText(bq) : '\\u201c' + t + '\\u201d' + tail() };
@@ -287,7 +301,7 @@ const foot = rel => `
         for (var i = 0; i < els.length; i++) {
           var e = els[i];
           if (e.closest('.sources, .toc, .listen, .resume') || e.querySelector('p') || e.classList.contains('vref')) continue;
-          var t = e.textContent.replace(/\\s+/g, ' ').trim(); if (t) list.push({ el: e, text: t });
+          var cl = e.cloneNode(true), fq = cl.querySelectorAll('.fn'); for (var z = 0; z < fq.length; z++) fq[z].remove(); var t = cl.textContent.replace(/\\s+/g, ' ').trim(); if (t) list.push({ el: e, text: t });
         }
         return list;
       }

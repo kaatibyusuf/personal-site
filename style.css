@@ -405,3 +405,15 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 .paper .shelf { max-width: none; }
 .paper .shelf .books { max-width: none; }
 .paper .bk-n a { color: var(--ink); text-decoration-color: var(--ink); text-underline-offset: 4px; }
+
+/* numbered sources */
+.fn { font-size: .72em; line-height: 0; vertical-align: super; margin-left: 1px; }
+.fn a { color: var(--ink); text-decoration: none; padding: 2px 3px; font-weight: 500; border-bottom: 1px dotted var(--muted); }
+.fn a:hover { border-bottom-style: solid; }
+.fn a:focus-visible, .fnback:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.notes { margin: 8px 0 0; padding-left: 1.7em; font-size: 14px; line-height: 1.7; color: var(--muted); max-width: 66ch; }
+.notes li { margin: 0 0 10px; padding-left: 4px; scroll-margin-top: 84px; }
+.notes li:target { background: rgba(196, 85, 63, .12); }
+.notes a { color: var(--ink); text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.notes .fnback { margin-left: 4px; }
+@media print { .fnback { display: none; } }

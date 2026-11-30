@@ -191,6 +191,11 @@ summary: One sentence that shows on the blog page.
       var ar = bq.querySelector('.ar'), p = bq.querySelector('p'), r = bq.querySelector('.vref');
       return (ar ? ar.textContent + '\n' : '') + (p ? p.textContent.trim() : '') + (r ? '\n' + r.textContent : '') + '\n' + url;
     }
+    var frs = art.querySelectorAll('.fn a');
+    for (var u = 0; u < frs.length; u++) {
+      var li = document.querySelector(frs[u].getAttribute('href'));
+      if (li) { var c2 = li.cloneNode(true), bk = c2.querySelector('.fnback'); if (bk) bk.remove(); frs[u].title = c2.textContent.replace(/\s+/g, ' ').trim(); }
+    }
     var vs = body.querySelectorAll('blockquote.verse');
     for (var i = 0; i < vs.length; i++) {
       (function (bq) {
@@ -204,7 +209,7 @@ summary: One sentence that shows on the blog page.
     function current() {
       var s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
       var r = s.getRangeAt(0); if (!body.contains(r.commonAncestorContainer)) return null;
-      var t = s.toString().replace(/\s+/g, ' ').trim(); if (t.length < 12) return null;
+      var dv = document.createElement('div'); dv.appendChild(r.cloneContents()); var fns = dv.querySelectorAll('.fn'); for (var q = 0; q < fns.length; q++) fns[q].remove(); var t = dv.textContent.replace(/\s+/g, ' ').trim(); if (t.length < 12) return null;
       var n = r.commonAncestorContainer; n = n.nodeType === 1 ? n : n.parentNode;
       var bq = n.closest ? n.closest('blockquote.verse') : null;
       return { r: r, text: bq ? verseText(bq) : '\u201c' + t + '\u201d' + tail() };
@@ -267,7 +272,7 @@ summary: One sentence that shows on the blog page.
         for (var i = 0; i < els.length; i++) {
           var e = els[i];
           if (e.closest('.sources, .toc, .listen, .resume') || e.querySelector('p') || e.classList.contains('vref')) continue;
-          var t = e.textContent.replace(/\s+/g, ' ').trim(); if (t) list.push({ el: e, text: t });
+          var cl = e.cloneNode(true), fq = cl.querySelectorAll('.fn'); for (var z = 0; z < fq.length; z++) fq[z].remove(); var t = cl.textContent.replace(/\s+/g, ' ').trim(); if (t) list.push({ el: e, text: t });
         }
         return list;
       }

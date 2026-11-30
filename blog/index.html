@@ -71,7 +71,7 @@
               <p class="nomatch" id="nomatch" role="status" hidden>nothing matches that</p>
             </div>
             <ul class="rows">
-          <li class="fresh" data-slug="existence-and-existential-living" data-topic="faith"><a class="row" href="existence-and-existential-living.html"><span class="row-title">existence and existential living</span><span class="row-desc">science shows how existence is built. the qur'an shows what it asks of the one who lives inside it. a long essay on being, finitude and answerability.</span><span class="row-tags">30 November 2026 · 24 min read · faith</span></a></li>
+          <li class="fresh" data-slug="existence-and-existential-living" data-topic="faith"><a class="row" href="existence-and-existential-living.html"><span class="row-title">existence and existential living</span><span class="row-desc">science shows how existence is built. the qur'an shows what it asks of the one who lives inside it. a long essay on being, finitude and answerability.</span><span class="row-tags">30 November 2026 · 22 min read · faith</span></a></li>
           <li data-slug="what-are-you-here-for" data-topic="faith"><a class="row" href="what-are-you-here-for.html"><span class="row-title">what are you here for?</span><span class="row-desc">time is the only thing we truly hold, and the qur'an says why we were given it. a long look at the purpose of living.</span><span class="row-tags">29 November 2026 · 6 min read · faith</span></a></li>
           <li data-slug="training-your-brain-to-do-hard-things" data-topic="learning"><a class="row" href="training-your-brain-to-do-hard-things.html"><span class="row-title">training your brain to do hard things</span><span class="row-desc">what the life of bilal ibn rabah and the research on persistence teach about doing hard things.</span><span class="row-tags">28 November 2026 · 8 min read · learning</span></a></li>
           <li data-slug="i-think-charles-darwin-lied" data-topic="faith"><a class="row" href="i-think-charles-darwin-lied.html"><span class="row-title">i think charles darwin lied</span><span class="row-desc">a critique of the law of natural selection, from darwin's own words, and what a muslim should make of it.</span><span class="row-tags">27 November 2026 · 10 min read · faith</span></a></li>
@@ -241,6 +241,11 @@
       var ar = bq.querySelector('.ar'), p = bq.querySelector('p'), r = bq.querySelector('.vref');
       return (ar ? ar.textContent + '\n' : '') + (p ? p.textContent.trim() : '') + (r ? '\n' + r.textContent : '') + '\n' + url;
     }
+    var frs = art.querySelectorAll('.fn a');
+    for (var u = 0; u < frs.length; u++) {
+      var li = document.querySelector(frs[u].getAttribute('href'));
+      if (li) { var c2 = li.cloneNode(true), bk = c2.querySelector('.fnback'); if (bk) bk.remove(); frs[u].title = c2.textContent.replace(/\s+/g, ' ').trim(); }
+    }
     var vs = body.querySelectorAll('blockquote.verse');
     for (var i = 0; i < vs.length; i++) {
       (function (bq) {
@@ -254,7 +259,7 @@
     function current() {
       var s = window.getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return null;
       var r = s.getRangeAt(0); if (!body.contains(r.commonAncestorContainer)) return null;
-      var t = s.toString().replace(/\s+/g, ' ').trim(); if (t.length < 12) return null;
+      var dv = document.createElement('div'); dv.appendChild(r.cloneContents()); var fns = dv.querySelectorAll('.fn'); for (var q = 0; q < fns.length; q++) fns[q].remove(); var t = dv.textContent.replace(/\s+/g, ' ').trim(); if (t.length < 12) return null;
       var n = r.commonAncestorContainer; n = n.nodeType === 1 ? n : n.parentNode;
       var bq = n.closest ? n.closest('blockquote.verse') : null;
       return { r: r, text: bq ? verseText(bq) : '\u201c' + t + '\u201d' + tail() };
@@ -317,7 +322,7 @@
         for (var i = 0; i < els.length; i++) {
           var e = els[i];
           if (e.closest('.sources, .toc, .listen, .resume') || e.querySelector('p') || e.classList.contains('vref')) continue;
-          var t = e.textContent.replace(/\s+/g, ' ').trim(); if (t) list.push({ el: e, text: t });
+          var cl = e.cloneNode(true), fq = cl.querySelectorAll('.fn'); for (var z = 0; z < fq.length; z++) fq[z].remove(); var t = cl.textContent.replace(/\s+/g, ' ').trim(); if (t) list.push({ el: e, text: t });
         }
         return list;
       }
