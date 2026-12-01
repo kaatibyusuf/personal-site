@@ -1,37 +1,196 @@
 [
  {
   "title": "Sual",
+  "slug": "sual",
+  "href": "https://app.usesual.com",
+  "ext": true,
   "featured": true,
-  "html": "<a class=\"row\" href=\"https://app.usesual.com\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">Sual</span>\n              <span class=\"row-desc\">An Islamic knowledge platform with lessons, quizzes, spaced repetition and Hifdh tracking. Over 1,000 people use it, on the web and on Google Play.</span>\n              <span class=\"row-tags\">React · Vite · Supabase · Paystack</span>\n            </a>"
+  "tags": "React · Vite · Supabase · Paystack",
+  "lines": [
+   [
+    "is",
+    "an Islamic knowledge platform"
+   ],
+   [
+    "has",
+    "lessons, quizzes, spaced repetition, Hifdh tracking"
+   ],
+   [
+    "users",
+    "over 1,000"
+   ],
+   [
+    "runs on",
+    "web, Google Play"
+   ]
+  ]
  },
  {
   "title": "Himaayah Schools",
+  "slug": "himaayah-schools",
+  "href": "https://himaayahschools.com",
+  "ext": true,
   "featured": false,
-  "html": "<a class=\"row\" href=\"https://himaayahschools.com\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">Himaayah Schools</span>\n              <span class=\"row-desc\">An online Islamic school with a madrasah, an exam academy, skills tracks and a teenagers' circle, plus student and teacher portals.</span>\n              <span class=\"row-tags\">Static HTML · Supabase · Apps Script · Vercel</span>\n            </a>"
+  "tags": "Static HTML · Supabase · Apps Script · Vercel",
+  "lines": [
+   [
+    "is",
+    "an online Islamic school"
+   ],
+   [
+    "has",
+    "madrasah, exam academy, skills tracks, teenagers' circle"
+   ],
+   [
+    "portals",
+    "student, teacher"
+   ]
+  ]
  },
  {
   "title": "Haaris",
+  "slug": "haaris",
+  "href": "https://t.me/HaarisHimaayahbot",
+  "ext": true,
   "featured": false,
-  "html": "<a class=\"row\" href=\"https://t.me/HaarisHimaayahbot\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">Haaris</span>\n              <span class=\"row-desc\">A Telegram assistant for Himaayah Schools. It answers questions from 191 FAQ entries, works out fees from the pricing table, shows a linked student's fees, assignments and results, and passes unanswered questions to staff. It is an AI assistant, not a person.</span>\n              <span class=\"row-tags\">Node · Telegram Bot API · Google Apps Script · Google Sheets · Vercel</span>\n            </a>"
+  "tags": "Node · Telegram Bot API · Google Apps Script · Google Sheets · Vercel",
+  "lines": [
+   [
+    "is",
+    "a Telegram assistant for Himaayah Schools"
+   ],
+   [
+    "answers",
+    "from 191 FAQ entries"
+   ],
+   [
+    "fees",
+    "worked out from the pricing table"
+   ],
+   [
+    "shows",
+    "a linked student's fees, assignments, results"
+   ],
+   [
+    "passes",
+    "unanswered questions to staff"
+   ],
+   [
+    "note",
+    "an AI assistant, not a person"
+   ]
+  ]
  },
  {
   "title": "One Growth",
+  "slug": "one-growth",
+  "href": "https://www.one-growth.com/",
+  "ext": true,
   "featured": false,
-  "html": "<a class=\"row\" href=\"https://www.one-growth.com/\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">One Growth</span>\n              <span class=\"row-desc\">A personal development brand and learning community of 7,000+ members, with a writing academy and monthly accountability groups.</span>\n              <span class=\"row-tags\">Community · Curriculum · Learning platform</span>\n            </a>"
+  "tags": "Community · Curriculum · Learning platform",
+  "lines": [
+   [
+    "is",
+    "a personal development brand and learning community"
+   ],
+   [
+    "members",
+    "7,000+"
+   ],
+   [
+    "has",
+    "writing academy, monthly accountability groups"
+   ]
+  ]
  },
  {
   "title": "Nuur",
+  "slug": "nuur",
+  "href": "nuur.html",
+  "ext": false,
   "featured": true,
-  "html": "<a class=\"row\" href=\"nuur.html\">\n              <span class=\"row-title\">Nuur</span>\n              <span class=\"row-desc\">A Telegram companion for One Growth members. Each day it asks for one priority and a mood rating, keeps a streak, tracks up to three goals with deadlines, and sends a weekly review every Friday. It is an automated assistant, not a person.</span>\n              <span class=\"row-tags\">Node · Telegram Bot API · Supabase · Vercel · GitHub Actions</span>\n            </a>"
+  "tags": "Node · Telegram Bot API · Supabase · Vercel · GitHub Actions",
+  "lines": [
+   [
+    "is",
+    "a Telegram companion for One Growth members"
+   ],
+   [
+    "checkin",
+    "one priority and a mood rating, daily"
+   ],
+   [
+    "streak",
+    "kept for you"
+   ],
+   [
+    "goals",
+    "up to 3, each with a deadline"
+   ],
+   [
+    "review",
+    "every Friday"
+   ],
+   [
+    "note",
+    "an automated assistant, not a person"
+   ]
+  ]
  },
  {
   "title": "Himaayah Foods",
+  "slug": "himaayah-foods",
+  "href": "https://himaayah-foods-web.vercel.app/",
+  "ext": true,
   "featured": false,
-  "html": "<a class=\"row\" href=\"https://himaayah-foods-web.vercel.app/\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">Himaayah Foods</span>\n              <span class=\"row-desc\">An eatery with its own online kitchen. Customers order, pay on delivery and follow the order live, while the kitchen and riders each get their own screen.</span>\n              <span class=\"row-tags\">JavaScript · Supabase · Vercel</span>\n            </a>"
+  "tags": "JavaScript · Supabase · Vercel",
+  "lines": [
+   [
+    "is",
+    "an eatery with its own online kitchen"
+   ],
+   [
+    "order",
+    "pay on delivery, follow it live"
+   ],
+   [
+    "screens",
+    "kitchen and riders each get their own"
+   ]
+  ]
  },
  {
   "title": "Baytul Wisaal",
+  "slug": "baytul-wisaal",
+  "href": "https://baytulwisaal.substack.com/",
+  "ext": true,
   "featured": false,
-  "html": "<a class=\"row\" href=\"https://baytulwisaal.substack.com/\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">Baytul Wisaal</span>\n              <span class=\"row-desc\">A newsletter and content platform on marriage, family relationships and Islamic parenting (tarbiyyah). It guides couples on building trust, love and understanding, with practical advice on raising children and handling family challenges. I am its editor in chief.</span>\n              <span class=\"row-tags\">Substack · Newsletter · WhatsApp channel</span>\n            </a>\n            <p class=\"row-more\"><a href=\"https://whatsapp.com/channel/0029Vb5amqALY6dBTaWoMK0x\" target=\"_blank\" rel=\"noopener\">Join the WhatsApp channel</a></p>"
+  "tags": "Substack · Newsletter · WhatsApp channel",
+  "lines": [
+   [
+    "is",
+    "a newsletter and content platform"
+   ],
+   [
+    "covers",
+    "marriage, family relationships, Islamic parenting (tarbiyyah)"
+   ],
+   [
+    "helps",
+    "couples build trust, love and understanding"
+   ],
+   [
+    "advice",
+    "raising children, handling family challenges"
+   ],
+   [
+    "role",
+    "I am its editor in chief"
+   ]
+  ],
+  "more": {
+   "text": "Join the WhatsApp channel",
+   "href": "https://whatsapp.com/channel/0029Vb5amqALY6dBTaWoMK0x"
+  }
  }
 ]

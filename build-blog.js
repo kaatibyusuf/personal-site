@@ -527,14 +527,19 @@ console.log('Collections: ' + gdata.map(g => g.id + ' ' + g.items.length).join('
 const PROJ = JSON.parse(fs.readFileSync(path.join(__dirname, 'projects.json'), 'utf8'));
 const pli = p => `
           <li>
-            ${p.html}
+            <a class="row" href="${p.href}"${p.ext ? ' target="_blank" rel="noopener"' : ''}>
+              <span class="row-title">${esc(p.title)}</span>
+              <span class="row-code"><span class="cl cmd"><span class="ck">$</span><span class="cv">${p.slug} --about</span></span>${p.lines.map(l => `<span class="cl"><span class="ck">${esc(l[0])}</span><span class="cv">${esc(l[1])}</span></span>`).join('')}</span>
+              <span class="row-tags">${esc(p.tags)}</span>
+            </a>${p.more ? `
+            <p class="row-more"><a href="${p.more.href}" target="_blank" rel="noopener">${esc(p.more.text)}</a></p>` : ''}
           </li>`;
 fs.writeFileSync(path.join(ROOT, 'projects.html'), head('Projects · Abdulsamad Yusuf', 'Software and communities built by Abdulsamad Yusuf: Sual, Himaayah Schools, Haaris, One Growth, Nuur, Himaayah Foods and Baytul Wisaal.', '') + `
   <main id="main">
     <section class="block blog-top">
       <div class="wrap">
         <h1 class="sr-only">projects</h1>
-        <div class="book" id="book">
+        <div class="book nored" id="book">
           <div class="book-stack" id="bookStack">
             <button class="book-cover" id="bookCover" type="button" aria-label="Open the projects">
               <span class="bc-spine"></span>

@@ -429,3 +429,12 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 .book-inner .row-more { padding-left: 2.4em; margin: -10px 0 18px; font-size: 14px; }
 .rows .row-more { margin: -14px 0 22px; }
 .home-more { margin: 28px 0 0; }
+.nored .bc-rib, .nored .bi-rib { display: none; }
+.row-code { display: block; margin-top: 12px; font-size: 14.5px; line-height: 1.75; max-width: 70ch; }
+.row-code .cl { display: grid; grid-template-columns: 8ch 1fr; column-gap: 14px; }
+.row-code .ck { color: var(--accent); }
+.row-code .cv { color: var(--muted); }
+.row-code .cmd .cv { color: var(--ink); }
+.book-inner .row-code { padding-left: 2.4em; }
+@media (max-width: 560px) { .row-code .cl { grid-template-columns: 7.5ch 1fr; column-gap: 10px; } }
+@media (max-width: 560px) { .book-inner .row-code, .book-inner .row-tags { padding-left: 0; } .row-code .cmd .cv { white-space: nowrap; } }
