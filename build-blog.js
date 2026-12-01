@@ -367,13 +367,14 @@ fs.writeFileSync(path.join(OUT, 'index.html'), head('Blog · Abdulsamad Yusuf', 
     <section class="block blog-top">
       <div class="wrap">
         <h1 class="sr-only">blog</h1>
-        <div class="book" id="book">
+        <div class="book fc" id="book">
           <div class="book-stack" id="bookStack">
             <button class="book-cover" id="bookCover" type="button" aria-label="Open the blog">
+              <img class="fc-img" src="../img/blog-cover.jpg" alt="" width="680" height="451"><span class="fc-tint"></span>
               <span class="bc-spine"></span>
               <span class="bc-frame">
                 <span class="bc-top">notes on building software, learning and faith</span>
-                <span class="bc-mid"><span class="bc-ar" lang="ar" dir="rtl">كاتب</span><span class="bc-t">~/blog</span><span class="bc-by">kaatib yusuf</span></span>
+                <span class="bc-mid"><span class="bc-t">~/blog</span><span class="bc-by">kaatib yusuf</span></span>
                 <span class="bc-open">${posts.length} ${posts.length === 1 ? 'post' : 'posts'} · tap to open</span>
               </span>
               <span class="bc-rib"></span>
@@ -674,7 +675,7 @@ fs.writeFileSync(path.join(ROOT, 'nuur.html'), head('Nuur · Abdulsamad Yusuf', 
     <section class="block blog-top">
       <div class="wrap">
         <h1 class="sr-only">nuur</h1>
-        <div class="book" id="book">
+        <div class="book nored fc" id="book">
           <div class="book-stack" id="bookStack">
             <button class="book-cover" id="bookCover" type="button" aria-label="Open the Nuur page">
               <span class="bc-spine"></span>
