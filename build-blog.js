@@ -539,13 +539,14 @@ fs.writeFileSync(path.join(ROOT, 'projects.html'), head('Projects · Abdulsamad 
     <section class="block blog-top">
       <div class="wrap">
         <h1 class="sr-only">projects</h1>
-        <div class="book nored" id="book">
+        <div class="book nored fc" id="book">
           <div class="book-stack" id="bookStack">
             <button class="book-cover" id="bookCover" type="button" aria-label="Open the projects">
+              <img class="fc-img" src="img/projects-cover.jpg" alt="" width="738" height="387"><span class="fc-tint"></span>
               <span class="bc-spine"></span>
               <span class="bc-frame">
                 <span class="bc-top">things i have built and run</span>
-                <span class="bc-mid"><img class="bc-img" src="img/projects-cover.jpg" alt="" width="738" height="387"><span class="bc-t">~/projects</span><span class="bc-by">abdulsamad yusuf</span></span>
+                <span class="bc-mid"><span class="bc-t">~/projects</span><span class="bc-by">abdulsamad yusuf</span></span>
                 <span class="bc-open">${PROJ.length} projects · tap to open</span>
               </span>
               <span class="bc-rib"></span>
@@ -607,7 +608,7 @@ fs.writeFileSync(path.join(ROOT, 'papers.html'), head('Papers · Abdulsamad Yusu
     <section class="block blog-top">
       <div class="wrap">
         <h1 class="sr-only">papers</h1>
-        <div class="book nored" id="book">
+        <div class="book nored fc" id="book">
           <div class="book-stack" id="bookStack">
             <button class="book-cover" id="bookCover" type="button" aria-label="Open the papers">
               <span class="bc-spine"></span>

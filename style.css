@@ -440,3 +440,22 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 @media (max-width: 560px) { .book-inner .row-code, .book-inner .row-tags { padding-left: 0; } .row-code .cmd .cv { white-space: nowrap; } }
 .nored .book-inner .meta, .nored .book-inner .finder, .nored .book-inner .shelf { padding-left: 28px; }
 @media (max-width: 560px) { .nored .book-inner .meta, .nored .book-inner .finder, .nored .book-inner .shelf { padding-left: 14px; } }
+
+/* full-screen covers (projects, papers, reading) */
+.fc { perspective: none; }
+.js .fc:not(.open) .book-stack { position: fixed; top: 61px; left: 0; right: 0; bottom: 0; width: auto; aspect-ratio: auto; margin: 0; z-index: 5; }
+.js .fc .book-stack::before, .js .fc .book-stack::after { display: none; }
+.js .fc:not(.open) .book-snd { display: none; }
+.js .fc .book-cover { background: #141414; border: 0; border-radius: 0; transition: transform .9s cubic-bezier(.6,.05,.2,1), opacity .7s ease .15s; }
+.js .fc .book-cover:hover { transform: none; }
+.js .fc.open .book-cover { transform: translateX(-12%); opacity: 0; pointer-events: none; }
+.fc .bc-spine { display: none; }
+.fc .bc-frame { inset: 0; border: 0; border-radius: 0; padding: 7vh 6vw; z-index: 1; }
+.fc .fc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.fc .fc-tint { position: absolute; inset: 0; background: rgba(10, 10, 10, .55); }
+.fc .bc-top { font-size: 14px; color: #E4E4E4; }
+.fc .bc-open { text-align: center; font-size: 14px; color: #E4E4E4; }
+.fc .bc-t { font-size: clamp(36px, 8vw, 72px); }
+.fc .bc-by { font-size: 15px; color: #D6D6D6; }
+.fc .bc-ar { font-size: clamp(64px, 16vw, 120px); }
+#main:has(.fc) { animation: none !important; transform: none !important; }
