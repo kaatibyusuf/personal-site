@@ -513,15 +513,55 @@ fs.writeFileSync(path.join(ROOT, 'collections.html'), head('Collections · Abdul
   <main id="main">
     <section class="block blog-top">
       <div class="wrap">
-        <p class="crumb"><a href="index.html#collections">~/collections</a></p>
-        <h1 class="page-h">collections</h1>
-        <p class="prose">Smaller pieces that sit beside the blog, grouped by kind.</p>
-${gdata.map(g => `        <h2 class="shelf-h" id="${g.id}">${esc(g.name)}</h2>
-` + (g.items.length ? '        <ul class="rows">' + g.items.map(e => `
-          <li><a class="row" href="collections/${g.id}/${e.slug}.html"><span class="row-title">${esc(e.title)}</span>${e.summary ? '<span class="row-desc">' + esc(e.summary) + '</span>' : ''}</a></li>`).join('') + '\n        </ul>' : `        <p class="prose muted">${esc(g.note)} The first entries are coming.</p>`)).join('\n')}
+        <h1 class="sr-only">collections</h1>
+        <div class="book nored fc" id="book">
+          <div class="book-stack" id="bookStack">
+            <button class="book-cover" id="bookCover" type="button" aria-label="Open the collections">
+              <img class="fc-img" src="img/collections-cover.jpg" alt="" width="447" height="447"><span class="fc-tint"></span>
+              <span class="bc-spine"></span>
+              <span class="bc-frame">
+                <span class="bc-top">poems, short stories, talks and khutbahs</span>
+                <span class="bc-mid"><span class="bc-t">~/collections</span><span class="bc-by">kaatib yusuf</span></span>
+                <span class="bc-open">${gdata.length} shelves · tap to open</span>
+              </span>
+              <span class="bc-rib"></span>
+            </button>
+          </div>
+          <button class="book-snd" id="bookSnd" type="button" aria-label="Page sound" aria-pressed="false">sound: off</button>
+          <div class="book-inner" id="bookInner">
+            <span class="bi-rib" aria-hidden="true"></span>
+            <p class="crumb" style="padding-left:28px"><a href="index.html">~/home</a></p>
+            <p class="page-h" aria-hidden="true">~/collections</p>
+            <p class="prose">Smaller pieces that sit beside the blog, grouped by kind.</p>
+${gdata.map(g => `            <h2 class="shelf-h" id="${g.id}">${esc(g.name)}</h2>
+` + (g.items.length ? '            <ul class="rows">' + g.items.map(e => `
+              <li><a class="row" href="collections/${g.id}/${e.slug}.html"><span class="row-title">${esc(e.title)}</span>${e.summary ? '<span class="row-desc">' + esc(e.summary) + '</span>' : ''}</a></li>`).join('') + '\n            </ul>' : `            <p class="prose muted">${esc(g.note)} The first entries are coming.</p>`)).join('\n')}
+          </div>
+        </div>
       </div>
     </section>
-  </main>` + foot(''));
+  </main>
+  <script>
+  (function () {
+    var b = document.getElementById('book'), st = document.getElementById('bookStack'), c = document.getElementById('bookCover'), sn = document.getElementById('bookSnd');
+    if (!b || !c) return;
+    function sync() { var on = false; try { on = localStorage.getItem('booksound') === 'on'; } catch (e) {} sn.textContent = 'sound: ' + (on ? 'on' : 'off'); sn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    sync();
+    sn.addEventListener('click', function () {
+      var on = false; try { on = localStorage.getItem('booksound') === 'on'; localStorage.setItem('booksound', on ? 'off' : 'on'); } catch (e) {}
+      sync(); if (!on && window.bookPaper) window.bookPaper();
+    });
+    c.addEventListener('click', function (e) {
+      if (window.bookPaper) window.bookPaper();
+      b.classList.add('open');
+      var kb = e && e.detail === 0;
+      setTimeout(function () { st.style.display = 'none'; if (kb) { var bi = document.getElementById('bookInner'); bi.setAttribute('tabindex', '-1'); bi.focus({ preventScroll: true }); } }, 1200);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { b.classList.remove('open'); st.style.display = ''; }
+    });
+  })();
+  </script>` + foot(''));
 console.log('Collections: ' + gdata.map(g => g.id + ' ' + g.items.length).join(', '));
 
 // Projects page (all projects, opens like the blog) and the two featured on the homepage
@@ -612,10 +652,11 @@ fs.writeFileSync(path.join(ROOT, 'papers.html'), head('Papers · Abdulsamad Yusu
         <div class="book nored fc" id="book">
           <div class="book-stack" id="bookStack">
             <button class="book-cover" id="bookCover" type="button" aria-label="Open the papers">
+              <img class="fc-img" src="img/papers-cover.jpg" alt="" width="678" height="452"><span class="fc-tint"></span>
               <span class="bc-spine"></span>
               <span class="bc-frame">
                 <span class="bc-top">papers i have written and published</span>
-                <span class="bc-mid"><span class="bc-ar" lang="ar" dir="rtl">أوراق</span><span class="bc-t">~/papers</span><span class="bc-by">abdulsamad yusuf</span></span>
+                <span class="bc-mid"><span class="bc-t">~/papers</span><span class="bc-by">abdulsamad yusuf</span></span>
                 <span class="bc-open">${PAPERS.length} papers · tap to open</span>
               </span>
               <span class="bc-rib"></span>
