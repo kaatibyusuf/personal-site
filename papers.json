@@ -1,0 +1,17 @@
+[
+ {
+  "title": "On the Shared Mathematics of Dynamical Systems and Neural Computation",
+  "featured": true,
+  "html": "<a class=\"row\" href=\"https://www.academia.edu/168647179/On_the_Shared_Mathematics_of_Dynamical_Systems_and_Neural_Computation\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">On the Shared Mathematics of Dynamical Systems and Neural Computation</span>\n              <span class=\"row-desc\">Neural networks are often built by trial and error, yet the mathematics behind them is old. This paper traces calculus, variational principles, statistical mechanics and symmetry from physics into machine learning, shows where the two are the same mathematics under a change of variables, and says plainly where the match is only an analogy. It argues that neural computation should be designed by modelling and calculation, not by guesswork.</span>\n              <span class=\"row-tags\">Mathematical physics · Machine learning · 20 pages</span>\n            </a>"
+ },
+ {
+  "title": "Solids of Revolution: Applications in Manufacturing",
+  "featured": false,
+  "html": "<a class=\"row\" href=\"https://www.academia.edu/168245220/Solids_of_Revolution_Applications_in_Manufacturing_Applied_Mathematics_and_Computational_Modelling_of_Consumer_Products\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">Solids of Revolution: Applications in Manufacturing</span>\n              <span class=\"row-desc\">I took four everyday products (a PET bottle, an aluminium pot, a light-bulb envelope and a CNC-turned flashlight body), modelled their profiles, and used the disk, washer, shell and surface-area integrals in Python to compute volume, surface area, mass and toolpath length. Predicted volumes came within 2.52% of water-displacement measurements. The point is that undergraduate calculus is enough to do real manufacturing work.</span>\n              <span class=\"row-tags\">Applied mathematics · Manufacturing · 11 pages</span>\n            </a>"
+ },
+ {
+  "title": "The Lost Compass: Reclaiming Islamic Values in an Age of Moral Relativism",
+  "featured": false,
+  "html": "<a class=\"row\" href=\"https://drive.google.com/file/d/1R8BLgA6RJu6FPWWdYHbzcIpCjwc7RkeZ/view?usp=sharing\" target=\"_blank\" rel=\"noopener\">\n              <span class=\"row-title\">The Lost Compass: Reclaiming Islamic Values in an Age of Moral Relativism</span>\n              <span class=\"row-desc\">A written submission to the Da'wah Webinar of the Nigerian Association of Muslim Law Students at Olabisi Onabanjo University. It describes how a generation drifts from fixed moral direction to convenience, answers legal positivism and relativism from the Islamic tradition, warns against hunting for concessions, and closes with four ways to reclaim the compass.</span>\n              <span class=\"row-tags\">Islamic ethics · Law · 14 pages</span>\n            </a>"
+ }
+]

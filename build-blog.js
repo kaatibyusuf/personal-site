@@ -82,7 +82,7 @@ const head = (title, desc, rel, extra = '') => `<!DOCTYPE html>
         <a href="${rel}index.html#writing">/writing</a>
         <a href="${rel}blog/index.html">/blog</a>
         <a href="${rel}collections.html">/collections</a>
-        <a href="${rel}index.html#papers">/papers</a>
+        <a href="${rel}papers.html">/papers</a>
         <a href="${rel}index.html#reading">/reading</a>
         <a href="${rel}index.html#about">/about</a>
         <a href="${rel}index.html#contact">/contact</a>
@@ -592,6 +592,74 @@ fs.writeFileSync(path.join(ROOT, 'projects.html'), head('Projects · Abdulsamad 
     const block = '<!--projects--><ul class="rows">' + feat.map(pli).join('') + '\n        </ul>\n        <p class="actions home-more"><a class="pill" href="projects.html">View more projects</a></p><!--/projects-->';
     const h = fs.readFileSync(idx, 'utf8');
     const out = h.replace(/<!--projects-->[\s\S]*?<!--\/projects-->/, () => block);
+    if (out !== h) fs.writeFileSync(idx, out);
+  }
+}
+
+// Papers page (opens like the blog) and the one featured paper on the homepage
+const PAPERS = JSON.parse(fs.readFileSync(path.join(__dirname, 'papers.json'), 'utf8'));
+const apli = p => `
+          <li>
+            ${p.html}
+          </li>`;
+fs.writeFileSync(path.join(ROOT, 'papers.html'), head('Papers · Abdulsamad Yusuf', 'Papers written and published by Abdulsamad Yusuf, each with a short note on what it argues.', '') + `
+  <main id="main">
+    <section class="block blog-top">
+      <div class="wrap">
+        <h1 class="sr-only">papers</h1>
+        <div class="book nored" id="book">
+          <div class="book-stack" id="bookStack">
+            <button class="book-cover" id="bookCover" type="button" aria-label="Open the papers">
+              <span class="bc-spine"></span>
+              <span class="bc-frame">
+                <span class="bc-top">papers i have written and published</span>
+                <span class="bc-mid"><span class="bc-ar" lang="ar" dir="rtl">أوراق</span><span class="bc-t">~/papers</span><span class="bc-by">abdulsamad yusuf</span></span>
+                <span class="bc-open">${PAPERS.length} papers · tap to open</span>
+              </span>
+              <span class="bc-rib"></span>
+            </button>
+          </div>
+          <button class="book-snd" id="bookSnd" type="button" aria-label="Page sound" aria-pressed="false">sound: off</button>
+          <div class="book-inner" id="bookInner">
+            <span class="bi-rib" aria-hidden="true"></span>
+            <p class="crumb" style="padding-left:28px"><a href="index.html">~/home</a></p>
+            <p class="page-h" aria-hidden="true">~/papers</p>
+            <p class="prose">Papers I have written and published. Each one has a short note on what it argues.</p>
+            <ul class="rows">${PAPERS.map(apli).join('')}
+            </ul>
+            <p class="actions" style="padding-left:28px;margin-top:32px"><a class="pill" href="https://miva.academia.edu/AbdulsamadYusuf" target="_blank" rel="noopener">All papers on Academia</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+  (function () {
+    var b = document.getElementById('book'), st = document.getElementById('bookStack'), c = document.getElementById('bookCover'), sn = document.getElementById('bookSnd');
+    if (!b || !c) return;
+    function sync() { var on = false; try { on = localStorage.getItem('booksound') === 'on'; } catch (e) {} sn.textContent = 'sound: ' + (on ? 'on' : 'off'); sn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    sync();
+    sn.addEventListener('click', function () {
+      var on = false; try { on = localStorage.getItem('booksound') === 'on'; localStorage.setItem('booksound', on ? 'off' : 'on'); } catch (e) {}
+      sync(); if (!on && window.bookPaper) window.bookPaper();
+    });
+    c.addEventListener('click', function (e) {
+      if (window.bookPaper) window.bookPaper();
+      b.classList.add('open');
+      var kb = e && e.detail === 0;
+      setTimeout(function () { st.style.display = 'none'; if (kb) { var bi = document.getElementById('bookInner'); bi.setAttribute('tabindex', '-1'); bi.focus({ preventScroll: true }); } }, 1200);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { b.classList.remove('open'); st.style.display = ''; }
+    });
+  })();
+  </script>` + foot(''));
+{
+  const idx = path.join(__dirname, 'index.html');
+  if (fs.existsSync(idx)) {
+    const block = '<!--papers--><ul class="rows">' + PAPERS.filter(p => p.featured).map(apli).join('') + '\n        </ul>\n        <p class="actions home-more"><a class="pill" href="papers.html">View more papers</a></p><!--/papers-->';
+    const h = fs.readFileSync(idx, 'utf8');
+    const out = h.replace(/<!--papers-->[\s\S]*?<!--\/papers-->/, () => block);
     if (out !== h) fs.writeFileSync(idx, out);
   }
 }

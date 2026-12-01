@@ -4,7 +4,7 @@
   "slug": "sual",
   "href": "https://app.usesual.com",
   "ext": true,
-  "featured": true,
+  "featured": false,
   "tags": "React · Vite · Supabase · Paystack",
   "lines": [
    [
@@ -30,7 +30,7 @@
   "slug": "himaayah-schools",
   "href": "https://himaayahschools.com",
   "ext": true,
-  "featured": false,
+  "featured": true,
   "tags": "Static HTML · Supabase · Apps Script · Vercel",
   "lines": [
    [
