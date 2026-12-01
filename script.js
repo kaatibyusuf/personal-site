@@ -96,3 +96,15 @@
     l.parentNode.insertBefore(p, l);
   } catch (e) {}
 })();
+
+(function () {
+  var r = document.getElementById('projReveal');
+  if (!r) return;
+  function show() { r.classList.add('open'); r.setAttribute('aria-hidden', 'false'); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="#projects"]');
+    if (a) setTimeout(show, 250);
+  });
+  if (location.hash === '#projects') setTimeout(show, 400);
+  window.addEventListener('hashchange', function () { if (location.hash === '#projects') show(); });
+})();
