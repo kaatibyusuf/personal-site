@@ -425,13 +425,7 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 .book-inner .shelf-h, .book-inner .stack { padding-left: 28px; }
 .book-inner .rows.plain { padding-left: 28px; }
 @media (max-width: 560px) { .book-inner .shelf-h, .book-inner .stack, .book-inner .rows.plain, .book-inner .crumb { padding-left: 14px !important; } }
-
-/* projects reveal: opens when /projects is clicked */
-.reveal { margin: 0; }
-.js .reveal { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .8s cubic-bezier(.6,.05,.2,1), margin .8s ease; }
-.js .reveal.open { grid-template-rows: 1fr; margin: 0 0 32px; }
-.reveal-in { min-height: 0; overflow: hidden; }
-.reveal img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border: 1px solid var(--line); }
-.js .reveal img { clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.6,.05,.2,1) .25s; }
-.js .reveal.open img { clip-path: inset(0 0 0 0); }
-@media (prefers-reduced-motion: reduce) { .js .reveal, .js .reveal img { transition: none; } }
+.bc-img { display: block; width: 100%; height: auto; border: 1px solid #3a3a3a; margin: 0 0 14px; }
+.book-inner .row-more { padding-left: 2.4em; margin: -10px 0 18px; font-size: 14px; }
+.rows .row-more { margin: -14px 0 22px; }
+.home-more { margin: 28px 0 0; }

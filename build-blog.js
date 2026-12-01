@@ -78,7 +78,7 @@ const head = (title, desc, rel, extra = '') => `<!DOCTYPE html>
     <a class="brand" href="${rel}index.html" aria-label="Home">~/abdulsamad</a>
     <div class="bar">
       <nav id="menu" aria-label="Primary">
-        <a href="${rel}index.html#projects">/projects</a>
+        <a href="${rel}projects.html">/projects</a>
         <a href="${rel}index.html#writing">/writing</a>
         <a href="${rel}blog/index.html">/blog</a>
         <a href="${rel}collections.html">/collections</a>
@@ -522,6 +522,143 @@ ${gdata.map(g => `        <h2 class="shelf-h" id="${g.id}">${esc(g.name)}</h2>
     </section>
   </main>` + foot(''));
 console.log('Collections: ' + gdata.map(g => g.id + ' ' + g.items.length).join(', '));
+
+// Projects page (all projects, opens like the blog) and the two featured on the homepage
+const PROJ = JSON.parse(fs.readFileSync(path.join(__dirname, 'projects.json'), 'utf8'));
+const pli = p => `
+          <li>
+            ${p.html}
+          </li>`;
+fs.writeFileSync(path.join(ROOT, 'projects.html'), head('Projects · Abdulsamad Yusuf', 'Software and communities built by Abdulsamad Yusuf: Sual, Himaayah Schools, Haaris, One Growth, Nuur, Himaayah Foods and Baytul Wisaal.', '') + `
+  <main id="main">
+    <section class="block blog-top">
+      <div class="wrap">
+        <h1 class="sr-only">projects</h1>
+        <div class="book" id="book">
+          <div class="book-stack" id="bookStack">
+            <button class="book-cover" id="bookCover" type="button" aria-label="Open the projects">
+              <span class="bc-spine"></span>
+              <span class="bc-frame">
+                <span class="bc-top">things i have built and run</span>
+                <span class="bc-mid"><img class="bc-img" src="img/projects-cover.jpg" alt="" width="738" height="387"><span class="bc-t">~/projects</span><span class="bc-by">abdulsamad yusuf</span></span>
+                <span class="bc-open">${PROJ.length} projects · tap to open</span>
+              </span>
+              <span class="bc-rib"></span>
+            </button>
+          </div>
+          <button class="book-snd" id="bookSnd" type="button" aria-label="Page sound" aria-pressed="false">sound: off</button>
+          <div class="book-inner" id="bookInner">
+            <span class="bi-rib" aria-hidden="true"></span>
+            <p class="crumb" style="padding-left:28px"><a href="index.html">~/home</a></p>
+            <p class="page-h" aria-hidden="true">~/projects</p>
+            <p class="prose">Software and communities I have built and run.</p>
+            <ul class="rows">${PROJ.map(pli).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+  (function () {
+    var b = document.getElementById('book'), st = document.getElementById('bookStack'), c = document.getElementById('bookCover'), sn = document.getElementById('bookSnd');
+    if (!b || !c) return;
+    function sync() { var on = false; try { on = localStorage.getItem('booksound') === 'on'; } catch (e) {} sn.textContent = 'sound: ' + (on ? 'on' : 'off'); sn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    sync();
+    sn.addEventListener('click', function () {
+      var on = false; try { on = localStorage.getItem('booksound') === 'on'; localStorage.setItem('booksound', on ? 'off' : 'on'); } catch (e) {}
+      sync(); if (!on && window.bookPaper) window.bookPaper();
+    });
+    c.addEventListener('click', function (e) {
+      if (window.bookPaper) window.bookPaper();
+      b.classList.add('open');
+      var kb = e && e.detail === 0;
+      setTimeout(function () { st.style.display = 'none'; if (kb) { var bi = document.getElementById('bookInner'); bi.setAttribute('tabindex', '-1'); bi.focus({ preventScroll: true }); } }, 1200);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { b.classList.remove('open'); st.style.display = ''; }
+    });
+  })();
+  </script>` + foot(''));
+{
+  const idx = path.join(__dirname, 'index.html');
+  if (fs.existsSync(idx)) {
+    const feat = PROJ.filter(p => p.featured);
+    const block = '<!--projects--><ul class="rows">' + feat.map(pli).join('') + '\n        </ul>\n        <p class="actions home-more"><a class="pill" href="projects.html">View more projects</a></p><!--/projects-->';
+    const h = fs.readFileSync(idx, 'utf8');
+    const out = h.replace(/<!--projects-->[\s\S]*?<!--\/projects-->/, () => block);
+    if (out !== h) fs.writeFileSync(idx, out);
+  }
+}
+
+// Nuur project page: opens like the blog (book cover, then pages)
+const NUUR = 'https://t.me/NuurGrowthBot', PREMIUM = 'https://selar.com/n7lm256777';
+const nrow = (t, d) => `
+          <li><div class="row"><span class="row-title">${t}</span><span class="row-desc">${d}</span></div></li>`;
+fs.writeFileSync(path.join(ROOT, 'nuur.html'), head('Nuur · Abdulsamad Yusuf', 'Nuur is a Telegram companion for growth seekers: a daily check-in, a streak, goals with deadlines and a weekly review.', '') + `
+  <main id="main">
+    <section class="block blog-top">
+      <div class="wrap">
+        <h1 class="sr-only">nuur</h1>
+        <div class="book" id="book">
+          <div class="book-stack" id="bookStack">
+            <button class="book-cover" id="bookCover" type="button" aria-label="Open the Nuur page">
+              <span class="bc-spine"></span>
+              <span class="bc-frame">
+                <span class="bc-top">a telegram companion for growth seekers</span>
+                <span class="bc-mid"><span class="bc-ar" lang="ar" dir="rtl">نور</span><span class="bc-t">~/nuur</span><span class="bc-by">one growth</span></span>
+                <span class="bc-open">tap to open</span>
+              </span>
+              <span class="bc-rib"></span>
+            </button>
+          </div>
+          <button class="book-snd" id="bookSnd" type="button" aria-label="Page sound" aria-pressed="false">sound: off</button>
+          <div class="book-inner" id="bookInner">
+            <span class="bi-rib" aria-hidden="true"></span>
+            <p class="crumb" style="padding-left:28px"><a href="projects.html">~/projects</a></p>
+            <p class="page-h" aria-hidden="true">~/nuur</p>
+            <p class="prose">A Telegram companion for One Growth members. Each day it asks for one priority and a mood rating, keeps your streak, tracks your goals and sends a review every Friday. It is an automated assistant, not a person.</p>
+            <aside class="sub" aria-label="Open Nuur">
+              <p class="sub-t">start on Telegram</p>
+              <p class="sub-d">Send /start to the bot and answer a few questions. It takes about a minute.</p>
+              <a class="pill" href="${NUUR}" target="_blank" rel="noopener">Open Nuur</a>
+            </aside>
+            <h2 class="shelf-h">free for everyone</h2>
+            <ul class="rows plain">${nrow('Daily check-in', 'One priority for the day and a mood rating, answered in a message. Your streak grows with every day you check in.')}${nrow('Goals', 'Track up to three goals, each with a deadline.')}${nrow('Daily prompt and Friday review', 'A short prompt each day, and a review of your week every Friday.')}${nrow('Reminders in your timezone', 'Pick the time that suits you and Nuur reminds you then.')}${nrow('Your data stays yours', 'Export everything you have written, or erase it, with a command. Fix the name Nuur calls you with /name.')}
+            </ul>
+            <h2 class="shelf-h">premium</h2>
+            <ul class="rows plain">${nrow('Seven 30-day programmes', 'Consistency, deep work, routine, reading, clarity, digital detox and skill building. One small task a day for thirty days.')}${nrow('Accountability, challenges and tracking', 'An accountability partner, group challenges, a habit tracker and a monthly report.')}${nrow('Try it first', 'Check in three times and you can start a 7-day trial with /trial. Premium itself is sold on Selar.')}
+            </ul>
+            <p class="prose" style="margin-top:28px"><a href="${PREMIUM}" target="_blank" rel="noopener">Get premium on Selar</a></p>
+            <h2 class="shelf-h">how it is built</h2>
+            <ul class="stack"><li>Node</li><li>Telegram Bot API</li><li>Supabase</li><li>Vercel</li><li>GitHub Actions</li></ul>
+            <p class="prose" style="margin-top:20px">It runs as serverless functions on Vercel. A scheduled job checks every fifteen minutes who is due a reminder, and the data sits in Supabase.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+  (function () {
+    var b = document.getElementById('book'), st = document.getElementById('bookStack'), c = document.getElementById('bookCover'), sn = document.getElementById('bookSnd');
+    if (!b || !c) return;
+    function sync() { var on = false; try { on = localStorage.getItem('booksound') === 'on'; } catch (e) {} sn.textContent = 'sound: ' + (on ? 'on' : 'off'); sn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    sync();
+    sn.addEventListener('click', function () {
+      var on = false; try { on = localStorage.getItem('booksound') === 'on'; localStorage.setItem('booksound', on ? 'off' : 'on'); } catch (e) {}
+      sync(); if (!on && window.bookPaper) window.bookPaper();
+    });
+    c.addEventListener('click', function (e) {
+      if (window.bookPaper) window.bookPaper();
+      b.classList.add('open');
+      var kb = e && e.detail === 0;
+      setTimeout(function () { st.style.display = 'none'; if (kb) { var bi = document.getElementById('bookInner'); bi.setAttribute('tabindex', '-1'); bi.focus({ preventScroll: true }); } }, 1200);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { b.classList.remove('open'); st.style.display = ''; }
+    });
+  })();
+  </script>` + foot(''));
 
 // Keep the "latest post" line on the homepage current
 if (posts.length) {
