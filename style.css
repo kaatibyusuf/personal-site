@@ -438,3 +438,5 @@ a.row:hover .row-title { text-decoration-color: var(--accent); }
 .book-inner .row-code { padding-left: 2.4em; }
 @media (max-width: 560px) { .row-code .cl { grid-template-columns: 7.5ch 1fr; column-gap: 10px; } }
 @media (max-width: 560px) { .book-inner .row-code, .book-inner .row-tags { padding-left: 0; } .row-code .cmd .cv { white-space: nowrap; } }
+.nored .book-inner .meta, .nored .book-inner .finder, .nored .book-inner .shelf { padding-left: 28px; }
+@media (max-width: 560px) { .nored .book-inner .meta, .nored .book-inner .finder, .nored .book-inner .shelf { padding-left: 14px; } }

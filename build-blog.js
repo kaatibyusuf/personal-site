@@ -83,7 +83,7 @@ const head = (title, desc, rel, extra = '') => `<!DOCTYPE html>
         <a href="${rel}blog/index.html">/blog</a>
         <a href="${rel}collections.html">/collections</a>
         <a href="${rel}papers.html">/papers</a>
-        <a href="${rel}index.html#reading">/reading</a>
+        <a href="${rel}reading.html">/reading</a>
         <a href="${rel}index.html#about">/about</a>
         <a href="${rel}index.html#contact">/contact</a>
       </nav>

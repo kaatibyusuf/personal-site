@@ -24,7 +24,7 @@
         <a href="blog/index.html">/blog</a>
         <a href="collections.html">/collections</a>
         <a href="papers.html">/papers</a>
-        <a href="index.html#reading">/reading</a>
+        <a href="reading.html">/reading</a>
         <a href="index.html#about">/about</a>
         <a href="index.html#contact">/contact</a>
       </nav>
@@ -37,12 +37,25 @@
   </header>
 
     <main id="main">
-    <article class="block blog-top">
-      <div class="wrap post bp">
-       <div class="paper">
-        <span class="bi-rib" aria-hidden="true"></span>
-        <p class="crumb"><a href="index.html#reading">~/reading</a></p>
-        <h1 class="post-h">reading list</h1>
+    <section class="block blog-top">
+      <div class="wrap">
+        <h1 class="sr-only">reading list</h1>
+        <div class="book nored" id="book">
+          <div class="book-stack" id="bookStack">
+            <button class="book-cover" id="bookCover" type="button" aria-label="Open the reading list">
+              <span class="bc-spine"></span>
+              <span class="bc-frame">
+                <span class="bc-top">books i read, am reading or have lined up</span>
+                <span class="bc-mid"><img class="bc-img" src="img/reading-cover.jpg" alt="" width="738" height="414"><span class="bc-t">~/reading</span><span class="bc-by">abdulsamad yusuf</span></span>
+                <span class="bc-open">47 books · tap to open</span>
+              </span>
+              <span class="bc-rib"></span>
+            </button>
+          </div>
+          <div class="book-inner" id="bookInner">
+            <span class="bi-rib" aria-hidden="true"></span>
+        <p class="crumb" style="padding-left:28px"><a href="index.html">~/home</a></p>
+        <p class="page-h" aria-hidden="true">~/reading</p>
         <p class="meta" id="count">47 books in 8 subjects</p>
         <p class="prose">Books I read, am reading, or have lined up. They are grouped by subject.</p>
         <div class="finder" role="search">
@@ -124,9 +137,24 @@
         </ul></section>
         </div>
        </div>
+        </div>
       </div>
-    </article>
+    </section>
   </main>
+  <script>
+  (function () {
+    var b = document.getElementById('book'), st = document.getElementById('bookStack'), c = document.getElementById('bookCover');
+    if (!b || !c) return;
+    c.addEventListener('click', function (e) {
+      b.classList.add('open');
+      var kb = e && e.detail === 0;
+      setTimeout(function () { st.style.display = 'none'; if (kb) { var bi = document.getElementById('bookInner'); bi.setAttribute('tabindex', '-1'); bi.focus({ preventScroll: true }); } }, 1200);
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { b.classList.remove('open'); st.style.display = ''; }
+    });
+  })();
+  </script>
 
   <footer class="foot"><div class="wrap">© 2026 Abdulsamad Yusuf</div></footer>
   <script src="script.js"></script>
