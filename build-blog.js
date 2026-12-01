@@ -583,7 +583,7 @@ fs.writeFileSync(path.join(ROOT, 'projects.html'), head('Projects · Abdulsamad 
         <div class="book nored fc" id="book">
           <div class="book-stack" id="bookStack">
             <button class="book-cover" id="bookCover" type="button" aria-label="Open the projects">
-              <img class="fc-img" src="img/projects-cover.jpg" alt="" width="738" height="387"><span class="fc-tint"></span>
+              <img class="fc-img" src="img/projects-cover.jpg" alt="" width="678" height="452"><span class="fc-tint"></span>
               <span class="bc-spine"></span>
               <span class="bc-frame">
                 <span class="bc-top">things i have built and run</span>
