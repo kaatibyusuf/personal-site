@@ -607,3 +607,5 @@ a.row:hover .row-title::after { color: var(--accent); transform: translate(2px, 
 }
 .books, .prose { max-width: none; }
 .bio { max-width: 62ch; }
+
+.play button.again + button.again { margin-left: 8px; }

@@ -138,11 +138,14 @@
     if (!root.classList.contains('no-intro')) un.focus({ preventScroll: true });
   }
 
-  /* noughts and crosses against a small bot that never loses */
+  /* noughts and crosses: easy, medium or unbeatable bot */
   var board = $('ttt');
   if (board) {
     var L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]], cells = [], g, over, sc = { me: 0, bot: 0, d: 0 };
-    var say = $('say'), score = $('score');
+    var say = $('say'), score = $('score'), lvlBtn = $('level');
+    var LV = [['easy', 0.7], ['medium', 0.3], ['unbeatable', 0]], li = 1;
+    try { var sv = parseInt(localStorage.getItem('tttlv'), 10); if (sv >= 0 && sv < 3) li = sv; } catch (e) {}
+    function showLv() { if (lvlBtn) lvlBtn.textContent = 'level: ' + LV[li][0]; }
     function win(b) { for (var i = 0; i < L.length; i++) { var l = L[i]; if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return { w: b[l[0]], l: l }; } return null; }
     function mm(b, bot) {
       var r = win(b); if (r) return r.w === 'O' ? 10 : -10;
@@ -154,6 +157,7 @@
     function botMove() {
       var best = -99, pick = [];
       for (var i = 0; i < 9; i++) if (!g[i]) { g[i] = 'O'; var v = mm(g, false); g[i] = null; if (v > best) { best = v; pick = [i]; } else if (v === best) pick.push(i); }
+      if (Math.random() < LV[li][1]) { pick = []; for (var k = 0; k < 9; k++) if (!g[k]) pick.push(k); }
       g[pick[Math.floor(Math.random() * pick.length)]] = 'O';
     }
     function paint() {
@@ -163,7 +167,7 @@
     function end() {
       var r = win(g);
       if (r) { over = true; if (r.w === 'X') { sc.me++; say.textContent = 'you won. the bot has been told off'; } else { sc.bot++; say.textContent = 'the bot wins this one'; } }
-      else if (g.every(Boolean)) { over = true; sc.d++; say.textContent = 'a draw, which is the best you can get'; }
+      else if (g.every(Boolean)) { over = true; sc.d++; say.textContent = li === 2 ? 'a draw, the best anyone gets against this bot' : 'a draw. try again'; }
       score.textContent = 'you ' + sc.me + ' · bot ' + sc.bot + ' · draws ' + sc.d; paint();
     }
     function reset() { g = Array(9).fill(null); over = false; say.textContent = 'your move, you are X'; paint(); }
@@ -175,6 +179,8 @@
         setTimeout(function () { botMove(); say.textContent = 'your move'; end(); }, 380);
       });
     })(q);
+    if (lvlBtn) lvlBtn.addEventListener('click', function () { li = (li + 1) % 3; try { localStorage.setItem('tttlv', li); } catch (e) {} showLv(); sc = { me: 0, bot: 0, d: 0 }; score.textContent = 'you 0 · bot 0 · draws 0'; reset(); });
+    showLv();
     $('again').addEventListener('click', reset);
     reset();
   }
