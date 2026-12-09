@@ -64,28 +64,28 @@ const head = (title, desc, rel, extra = '') => `<!DOCTYPE html>
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:type" content="article">
-  <meta name="theme-color" content="#FAF9F6">
+  <meta name="theme-color" content="#ECEAE4">
   <link rel="alternate" type="application/rss+xml" title="Abdulsamad Yusuf" href="${rel}blog/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Geist:wght@400;500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
   <script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);})();</script>
   <link rel="stylesheet" href="${rel}style.css">${extra}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav" id="nav">
-    <a class="brand" href="${rel}index.html" aria-label="Home">~/abdulsamad</a>
+    <a class="brand" href="${rel}index.html" aria-label="Home">Abdulsamad</a>
     <div class="bar">
       <nav id="menu" aria-label="Primary">
-        <a href="${rel}projects.html">/projects</a>
-        <a href="${rel}index.html#writing">/writing</a>
-        <a href="${rel}blog/index.html">/blog</a>
-        <a href="${rel}collections.html">/collections</a>
-        <a href="${rel}papers.html">/papers</a>
-        <a href="${rel}reading.html">/reading</a>
-        <a href="${rel}index.html#about">/about</a>
-        <a href="${rel}index.html#contact">/contact</a>
+        <a href="${rel}projects.html">projects</a>
+        <a href="${rel}index.html#writing">writing</a>
+        <a href="${rel}blog/index.html">blog</a>
+        <a href="${rel}collections.html">collections</a>
+        <a href="${rel}papers.html">papers</a>
+        <a href="${rel}reading.html">reading</a>
+        <a href="${rel}index.html#about">about</a>
+        <a href="${rel}index.html#contact">contact</a>
       </nav>
       <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">
         <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -102,7 +102,7 @@ const subBox = `<aside class="sub" aria-label="Subscribe by email">
           <a class="pill" href="${SUBSTACK}" target="_blank" rel="noopener">Subscribe by email</a>
         </aside>`;
 const foot = rel => `
-  <footer class="foot"><div class="wrap">© ${new Date().getFullYear()} Abdulsamad Yusuf</div></footer>
+  <footer class="foot"><div class="wrap"><span class="ok">All systems normal</span><span><kbd>T</kbd> theme</span><span>© ${new Date().getFullYear()} Abdulsamad Yusuf</span></div></footer>
   <script src="${rel}script.js"></script>
   <script>
   (function () {
@@ -495,11 +495,11 @@ gdata.forEach(g => g.items.forEach((e, i) => {
   fs.writeFileSync(path.join(CDIR, g.id, e.slug + '.html'), head(e.title + ' · Abdulsamad Yusuf', e.summary || e.title, '../../') + `
   <main id="main">
     <article class="block blog-top">
-      <div class="wrap post">
+      <div class="wrap post entry">
         <p class="crumb"><a href="../../collections.html#${g.id}">~/collections</a> / ${esc(g.name.toLowerCase())}</p>
         <h1 class="post-h">${esc(e.title)}</h1>
         <div class="post-body">
-${e.html}
+${g.verse ? e.html : enhance(e.html)}
         </div>
         <nav class="post-nav" aria-label="More in ${esc(g.name)}">
           ${prev ? `<a href="${prev.slug}.html"><span class="muted">Previous</span>${esc(prev.title)}</a>` : '<span></span>'}
