@@ -45,10 +45,16 @@
         <p class="actions">
           <a class="pill" href="#mastermind">Mastermind</a>
           <a class="pill" href="#nback">N-back</a>
+          <a class="pill" href="#set">Set</a>
           <a class="pill" href="#kakuro">Kakuro</a>
           <a class="pill" href="#sudoku">Sudoku</a>
+          <a class="pill" href="#boggle">Boggle</a>
           <a class="pill" href="#tangram">Tangram</a>
+          <a class="pill" href="#soma">Soma cube</a>
           <a class="pill" href="#cube">Rubik's cube</a>
+          <a class="pill" href="#hanoi">Tower of Hanoi</a>
+          <a class="pill" href="#mancala">Mancala</a>
+          <a class="pill" href="#go">Go</a>
           <a class="pill" href="#noughts">Noughts and crosses</a>
         </p>
       </div>
@@ -85,6 +91,19 @@
       </div>
     </section>
 
+    <section class="block gsec" id="set">
+      <div class="wrap">
+        <h2 class="label rv">Set</h2>
+        <p class="prose">Eighty-one cards, four features each: number, shape, colour and fill. A set is three cards where every feature is all the same or all different. It trains fast pattern matching and holding several rules at once.</p>
+        <div class="games rv">
+          <div class="play stbox">
+            <div class="setgrid" id="st"></div>
+            <div><p class="say" id="stsay" aria-live="polite">one moment</p><button class="again" id="stnew" type="button">new game</button> <button class="again" id="sthint" type="button">hint</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block gsec" id="kakuro">
       <div class="wrap">
         <h2 class="label rv">Kakuro</h2>
@@ -111,6 +130,27 @@
       </div>
     </section>
 
+    <section class="block gsec" id="boggle">
+      <div class="wrap">
+        <h2 class="label rv">Boggle</h2>
+        <p class="prose">Find words in a 4 by 4 grid of letters by chaining neighbouring tiles, without reusing a tile in one word. Three minutes. It trains recall of spellings under time pressure. The word list loads when you press start.</p>
+        <div class="games rv">
+          <div class="play bgbox">
+            <div class="bgrid" id="bg"></div>
+            <div>
+              <p class="say" id="bgsay" aria-live="polite">press start</p>
+              <p class="bgtime" id="bgtime">3:00</p>
+              <p class="bgword" id="bgword" aria-live="polite"></p>
+              <div class="bgform"><input id="bgin" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="or type a word" aria-label="Type a word"><button class="again" id="bgok" type="button">enter</button><button class="again" id="bgclear" type="button">clear</button></div>
+              <button class="again" id="bggo" type="button">start</button>
+              <ul class="bglist" id="bglist"></ul>
+              <p class="nbout" id="bgout" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block gsec" id="tangram">
       <div class="wrap">
         <h2 class="label rv">Tangram</h2>
@@ -124,6 +164,24 @@
       </div>
     </section>
 
+    <section class="block gsec" id="soma">
+      <div class="wrap">
+        <h2 class="label rv">Soma cube</h2>
+        <p class="prose">Seven pieces, each made of three or four small cubes, that fit together into one 3 x 3 x 3 cube. The cube is shown as three layers. Pick a piece, turn it, and tap a square to drop it in. It trains 3D visual memory.</p>
+        <div class="games rv">
+          <div class="play smbox">
+            <div class="szwrap" id="sm"></div>
+            <div>
+              <p class="say" id="smsay" aria-live="polite">build a 3 x 3 x 3 cube from all seven pieces</p>
+              <div class="smtray" id="smtray"></div>
+              <div class="smprev" id="smprev" aria-label="Preview of the selected piece, layer by layer"></div>
+              <button class="again" id="smx" type="button">turn x</button> <button class="again" id="smy" type="button">turn y</button> <button class="again" id="smz" type="button">turn z</button> <button class="again" id="smhint" type="button">hint</button> <button class="again" id="smnew" type="button">clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="block gsec" id="cube">
       <div class="wrap">
         <h2 class="label rv">Rubik's cube</h2>
@@ -132,6 +190,45 @@
           <div class="play cubebox">
             <div class="cstage" id="cstage" aria-label="Rubik's cube. Drag to turn it."><div class="cube3d" id="cube3d"></div></div>
             <div><p class="say" id="csay" aria-live="polite">drag to turn the cube</p><div class="cmoves" id="cmoves"></div><button class="again" id="cscr" type="button">scramble</button> <button class="again" id="creset" type="button">reset</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block gsec" id="hanoi">
+      <div class="wrap">
+        <h2 class="label rv">Tower of Hanoi</h2>
+        <p class="prose">Move the whole stack to the right-hand peg, one disc at a time, never placing a bigger disc on a smaller one. The fewest possible moves is two to the power of the number of discs, minus one. It trains planning a sequence several moves ahead.</p>
+        <div class="games rv">
+          <div class="play hnbox">
+            <div class="hboard" id="hn"></div>
+            <div><p class="say" id="hnsay" aria-live="polite">one moment</p><button class="again" id="hnundo" type="button">undo</button> <button class="again" id="hnnew" type="button">restart</button> <button class="again" id="hnlevel" type="button">4 discs</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block gsec" id="mancala">
+      <div class="wrap">
+        <h2 class="label rv">Mancala</h2>
+        <p class="prose">Kalah, the common version. Sow the seeds from one of your pits round the board. End in your store to go again, or in an empty pit of yours to capture the seeds opposite. It trains counting ahead and spotting captures.</p>
+        <div class="games rv">
+          <div class="play mnbox">
+            <div class="mgrid" id="mn"></div>
+            <div><p class="say" id="mnsay" aria-live="polite">one moment</p><button class="again" id="mnnew" type="button">new game</button> <button class="again" id="mnlevel" type="button">level: medium</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block gsec" id="go">
+      <div class="wrap">
+        <h2 class="label rv">Go</h2>
+        <p class="prose">Surround more of the board than the bot. A stone group with no empty neighbouring points is captured. Pass when no safe move is left; two passes end the game and the area is counted with a komi for white. Stones are counted as they stand, so capture anything dead before you pass.</p>
+        <div class="games rv">
+          <div class="play gobox">
+            <div class="gohost" id="goboard"></div>
+            <div><p class="say" id="gosay" aria-live="polite">one moment</p><button class="again" id="gopass" type="button">pass</button> <button class="again" id="gonew" type="button">new game</button> <button class="again" id="golevel" type="button">board: 5 x 5</button></div>
           </div>
         </div>
       </div>
@@ -157,5 +254,6 @@
   <script src="games.js" defer></script>
   <script src="kakuro-bank.js" defer></script>
   <script src="brain.js" defer></script>
+  <script src="more.js" defer></script>
 </body>
 </html>
