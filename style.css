@@ -609,3 +609,36 @@ a.row:hover .row-title::after { color: var(--accent); transform: translate(2px, 
 .bio { max-width: 62ch; }
 
 .play button.again + button.again { margin-left: 8px; }
+
+/* games side by side */
+.games { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start; margin-top: 6px; }
+.games .play { display: block; margin: 0; }
+.games .play > div:last-child { margin-top: 14px; }
+[data-theme="dark"] [data-theme="dark"] [data-theme="dark"] @media (max-width: 560px) { .games { gap: 32px; } }
+
+/* sudoku and cube */
+.games .sudokubox { width: min(100%, 342px); }
+.games .cubebox { width: min(100%, 328px); }
+.sgrid { display: grid; grid-template-columns: repeat(9, 1fr); width: 100%; container-type: inline-size; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.sgrid .sc { aspect-ratio: 1; padding: 0; margin: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--accent); font: 500 5.6cqw/1 var(--sans); cursor: pointer; display: grid; place-items: center; }
+.sgrid .sc.gv { color: var(--ink); font-weight: 700; }
+.sgrid .sc.cr { border-right: 2px solid var(--ink); }
+.sgrid .sc.rb { border-bottom: 2px solid var(--ink); }
+.sgrid .sc:nth-child(9n) { border-right: 0; }
+.sgrid .sc:nth-child(n+73) { border-bottom: 0; }
+.sgrid .sc.pr { background: var(--hover); }
+.sgrid .sc.sm { background: rgba(14, 107, 77, .16); }
+[data-theme="dark"] .sgrid .sc.sm { background: rgba(109, 191, 157, .16); }
+.sgrid .sc.sl { box-shadow: inset 0 0 0 2px var(--accent); background: var(--hover); }
+.sgrid .sc.bd { color: #C4553F; }
+.spad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 4px; max-width: 280px; }
+.spad button { height: 38px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font: 600 1rem var(--sans); cursor: pointer; }
+.spad button:hover { background: var(--hover); }
+.cstage { position: relative; width: 100%; height: 300px; perspective: 900px; touch-action: none; cursor: grab; user-select: none; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.cstage.grab { cursor: grabbing; }
+.cube3d { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-28deg) rotateY(-38deg); }
+.cst { position: absolute; left: -27px; top: -27px; width: 54px; height: 54px; border-radius: 7px; backface-visibility: hidden; }
+.ccore { position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; background: #1B1A16; backface-visibility: hidden; }
+.cmoves { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 300px; }
+.cmoves button { height: 34px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: var(--ink); font: 500 13px var(--mono); cursor: pointer; }
+.cmoves button:hover { background: var(--hover); }

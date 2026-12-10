@@ -172,10 +172,20 @@
     <section class="block" id="off">
       <div class="wrap">
         <h2 class="label rv">Off the clock</h2>
-        <p class="prose">Books, writing, and the odd game. Beat the small bot if you can. Pick a level: on unbeatable, a draw is the best result.</p>
-        <div class="play rv" id="play">
-          <div class="ttt" id="ttt" role="grid" aria-label="Noughts and crosses"></div>
-          <div><p class="say" id="say" aria-live="polite">your move, you are X</p><p id="score">you 0 · bot 0 · draws 0</p><button class="again" id="again" type="button">new game</button> <button class="again" id="level" type="button">level: medium</button></div>
+        <p class="prose">Books, writing, and the odd game. Beat the small bot if you can, solve a sudoku, or scramble the cube and put it back. Noughts and crosses and sudoku have levels, and on unbeatable noughts and crosses a draw is the best result.</p>
+        <div class="games rv">
+          <div class="play" id="play">
+            <div class="ttt" id="ttt" role="grid" aria-label="Noughts and crosses"></div>
+            <div><p class="say" id="say" aria-live="polite">your move, you are X</p><p id="score">you 0 · bot 0 · draws 0</p><button class="again" id="again" type="button">new game</button> <button class="again" id="level" type="button">level: medium</button></div>
+          </div>
+          <div class="play sudokubox">
+            <div class="sgrid" id="sdk" role="grid" aria-label="Sudoku"></div>
+            <div><p class="say" id="ssay" aria-live="polite">one moment</p><div class="spad" id="spad"></div><button class="again" id="snew" type="button">new game</button> <button class="again" id="slevel" type="button">level: medium</button> <button class="again" id="shint" type="button">hint</button></div>
+          </div>
+          <div class="play cubebox">
+            <div class="cstage" id="cstage" aria-label="Rubik's cube. Drag to turn it."><div class="cube3d" id="cube3d"></div></div>
+            <div><p class="say" id="csay" aria-live="polite">drag to turn the cube</p><div class="cmoves" id="cmoves"></div><button class="again" id="cscr" type="button">scramble</button> <button class="again" id="creset" type="button">reset</button></div>
+          </div>
         </div>
       </div>
     </section>
@@ -202,5 +212,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="games.js" defer></script>
 </body>
 </html>
