@@ -786,3 +786,6 @@ a.row:hover .row-title::after { color: var(--accent); transform: translate(2px, 
 .bgform .again { margin: 0 !important; }
 .bglist { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font: 400 13px var(--mono); color: var(--muted); max-height: 140px; overflow: auto; }
 @media (max-width: 560px) { .szg { grid-template-columns: repeat(3, 34px); } .sc3 { width: 34px; height: 34px; } .hpeg { height: 180px; } }
+
+/* long urls in footnotes and post text wrap instead of widening the page */
+.notes li, .post-body { overflow-wrap: anywhere; }
